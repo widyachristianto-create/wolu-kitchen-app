@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.widyachristianto_create.twa",
+        "sha256_cert_fingerprints": ["41:E2:09:BD:42:34:2A:87:FA:68:40:C4:2C:C5:38:46:5F:B2:67:73:8A:C8:74:F8:7A:6D:80:C8:B0:0A:B1:2E"]
+      }
+    }]
