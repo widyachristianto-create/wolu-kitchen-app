@@ -9,5 +9,18 @@
   "start_url": "/wolu-kitchen-app/",
   "theme_color": "#107700",
   "id": "/wolu-kitchen-app/",
-  "description": "Aplikasi operasional dan manajemen pesanan Wolu Kitchen"
+  "description": "Aplikasi operasional dan manajemen pesanan Wolu Kitchen",
+  "icons": [
+    {
+      "src": "launchericon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
