@@ -1,0 +1,13 @@
+{
+  "background_color": "#006b01",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Wolu Kitchen App",
+  "orientation": "portrait",
+  "scope": "/wolu-kitchen-app/",
+  "short_name": "Wolu Kitchen",
+  "start_url": "/wolu-kitchen-app/",
+  "theme_color": "#107700",
+  "id": "/wolu-kitchen-app/",
+  "description": "Aplikasi operasional dan manajemen pesanan Wolu Kitchen"
+}
