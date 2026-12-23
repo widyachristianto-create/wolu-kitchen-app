@@ -289,11 +289,49 @@
         }
         .seg-btn.active { background: var(--emerald); color: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
 
-        /* Order / Material / Menu Items */
+        /* Order / Material / Menu Items — 2-row card layout */
         .item-row {
-            display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr 0.65fr 1fr auto;
-            gap: 6px; align-items: center; background: var(--cream);
-            padding: 8px; border-radius: 10px; border: 1px solid var(--border);
+            display: flex; flex-direction: column; gap: 10px;
+            background: var(--cream); padding: 12px;
+            border-radius: 12px; border: 1px solid var(--border);
+        }
+        .item-row-top {
+            display: grid;
+            grid-template-columns: minmax(104px, 0.95fr) minmax(176px, 1.65fr) minmax(96px, 0.85fr) minmax(98px, 0.9fr);
+            gap: 8px; align-items: end;
+        }
+        .oi-field-protein select { text-overflow: ellipsis; }
+        .item-row-bottom {
+            display: flex; flex-wrap: wrap; gap: 10px;
+            align-items: flex-end; padding-top: 8px;
+            border-top: 1px dashed var(--border);
+        }
+        .oi-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+        .oi-field > span { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+        .oi-field select, .oi-field input { width: 100%; min-width: 0; min-height: 38px; padding: 7px 10px; font-size: 13px; }
+        .oi-field-qty { flex: 0 0 88px; }
+        .oi-field-qty input { text-align: center; font-weight: 700; }
+        .oi-field-price { flex: 1 1 175px; min-width: 155px; }
+        .oi-field-price input { font-weight: 800; font-variant-numeric: tabular-nums; }
+        .oi-field-subtotal { flex: 0 1 auto; justify-content: flex-end; padding-bottom: 8px; white-space: nowrap; }
+        .oi-field-subtotal b { font-size: 13.5px; color: var(--emerald); font-variant-numeric: tabular-nums; }
+        .oi-remove-btn {
+            margin-left: auto; align-self: flex-end; flex: 0 0 auto;
+            min-height: 38px; padding: 6px 12px; border-radius: 9px;
+            border: 1px solid #FECACA; background: #FEF2F2;
+            color: #DC2626; font-size: 12px; font-weight: 800; cursor: pointer;
+        }
+        .oi-remove-btn:hover { background: #FEE2E2; }
+        html[data-wolu-theme="dark"] .oi-remove-btn { background: #542B2B; color: #FFE3E3; border-color: #814343; }
+        html[data-wolu-theme="dark"] .oi-remove-btn:hover { background: #6A3535; }
+        @media (max-width: 720px) {
+            .item-row-top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .item-row-top .oi-field-protein { grid-column: 1 / -1; order: 2; }
+            .oi-field-price { flex: 1 1 140px; min-width: 135px; }
+        }
+        @media (max-width: 400px) {
+            .item-row-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .item-row-top .oi-field-format { grid-column: 1 / -1; }
         }
         .ing-row { display: grid; grid-template-columns: 1fr 88px auto; gap: 6px; align-items: center; }
 
@@ -374,12 +412,13 @@
             padding: 18px 14px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto;
         }
 
-        /* Toast */
+        /* Toast — top-center agar tidak menutupi kartu menu atau tombol Simpan Order */
         .toast {
-            position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+            position: fixed; top: calc(14px + env(safe-area-inset-top)); bottom: auto; left: 50%; transform: translateX(-50%);
             background: var(--emerald); color: #fff; border: 1px solid var(--gold);
             padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-            z-index: 80; box-shadow: var(--shadow-md); max-width: 90vw; text-align: center;
+            z-index: 12000; box-shadow: var(--shadow-md); max-width: min(92vw, 520px); text-align: center;
+            pointer-events: none;
         }
 
         /* Printable Invoice */
@@ -420,7 +459,7 @@
         }
         @media (max-width: 640px) {
             .topbar-search { order: 3; flex: 1 1 100%; max-width: 100%; }
-            .item-row { grid-template-columns: 1fr; gap: 8px; padding: 10px; }
+            .item-row { padding: 11px; gap: 9px; }
             .ing-row { grid-template-columns: 1fr 90px 44px; }
             .profile-pill { display: none; }
             .seg-tabs { width: 100%; }
@@ -858,34 +897,34 @@ html[data-wolu-theme="light"] .theme-icon-moon { display:none; }
         .wk-image-editor-row{display:flex;align-items:center;gap:14px}.wk-image-preview{width:104px;height:84px;flex:0 0 104px;border-radius:13px;overflow:hidden;background:linear-gradient(135deg,#E6EEE7,#F6EBD1);display:grid;place-items:center;color:var(--emerald);font-weight:900;font-size:12px;text-align:center}
         .wk-image-preview img{width:100%;height:100%;object-fit:cover}.wk-image-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
         .wk-menu-list-head{display:flex;align-items:center;gap:12px}.wk-menu-thumb{width:66px;height:60px;object-fit:cover;border-radius:12px;flex:0 0 66px}.wk-menu-thumb-empty{display:grid;place-items:center;background:linear-gradient(135deg,#123D32,#C8A04D);color:#fff;font-weight:900}.wk-menu-list-title{flex:1;min-width:0}
-        .wk-pos-picker{padding:14px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(160deg,var(--card),var(--emerald-soft));display:grid;gap:12px}
+        .wk-pos-picker{padding:16px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(160deg,var(--card),var(--emerald-soft));display:grid;gap:12px}
         .wk-pos-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.wk-pos-kicker{font-size:10px;letter-spacing:1.5px;font-weight:900;color:var(--gold)}.wk-pos-head h4{margin:2px 0;color:var(--emerald);font-size:19px;font-weight:900}.wk-pos-head small{color:var(--muted);font-size:11px}.wk-pos-count{border-radius:999px;padding:6px 10px;background:var(--emerald-soft);color:var(--emerald);font-size:11px;font-weight:800}
         .wk-pos-search{width:100%;padding:10px 13px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
         .wk-pos-filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}.wk-pos-filters button{flex:0 0 auto;border:1px solid var(--border);border-radius:999px;padding:7px 12px;background:var(--card);color:var(--muted);font-size:11px;font-weight:800}.wk-pos-filters button.active{background:var(--emerald);border-color:var(--emerald);color:#fff}
-        .wk-pos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-height:330px;overflow:auto;padding:1px}
-        .wk-pos-product{min-width:0;padding:0;border:1px solid var(--border);border-radius:13px;overflow:hidden;background:var(--card);text-align:left;box-shadow:0 3px 10px rgba(15,50,38,.05);color:var(--text);transition:transform .15s ease,border-color .15s ease}.wk-pos-product:active{transform:scale(.97);border-color:var(--gold)}
-        .wk-pos-product-image{height:88px;position:relative;background:var(--emerald-soft);overflow:hidden}.wk-pos-product-image img{width:100%;height:100%;object-fit:cover;display:block}.wk-pos-format{position:absolute;left:6px;bottom:6px;padding:3px 6px;border-radius:6px;background:rgba(18,61,50,.88);color:#fff;font-size:9px;font-weight:800}
+        .wk-pos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height:min(420px,50vh);overflow:auto;padding:8px 6px 14px;align-content:start;scroll-padding-block:10px;box-sizing:border-box}
+        .wk-pos-product{min-width:0;padding:0;border:1px solid var(--border);border-radius:13px;overflow:visible;background:var(--card);text-align:left;box-shadow:0 3px 10px rgba(15,50,38,.05);color:var(--text);transition:transform .15s ease,border-color .15s ease}.wk-pos-product:active{transform:scale(.97);border-color:var(--gold)}
+        .wk-pos-product-image{height:92px;position:relative;background:var(--emerald-soft);overflow:hidden;border-radius:12px 12px 0 0}.wk-pos-product-image img{width:100%;height:100%;object-fit:cover;display:block}.wk-pos-format{position:absolute;left:6px;bottom:6px;padding:3px 6px;border-radius:6px;background:rgba(18,61,50,.88);color:#fff;font-size:9px;font-weight:800}
         .wk-pos-placeholder{width:100%;height:100%;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#123D32,#1D6652 65%,#C8A04D);color:#fff}.wk-pos-placeholder span{font-weight:950;font-size:21px;letter-spacing:2px}.wk-pos-placeholder small{font-size:9px;opacity:.85}
-        .wk-pos-product-info{padding:8px;display:grid;gap:4px}.wk-pos-product-info b{font-size:10px;line-height:1.3;min-height:27px}.wk-pos-product-info span{font-size:11px;color:var(--emerald);font-weight:900}.wk-pos-empty{grid-column:1/-1;padding:22px;text-align:center;color:var(--muted);font-size:12px}
+        .wk-pos-product-info{padding:10px 10px 12px;display:grid;gap:5px;border-radius:0 0 12px 12px}.wk-pos-product-info b{font-size:11px;line-height:1.35;min-height:30px;overflow-wrap:anywhere}.wk-pos-product-info span{font-size:11.5px;color:var(--emerald);font-weight:900}.wk-pos-empty{grid-column:1/-1;padding:22px;text-align:center;color:var(--muted);font-size:12px}
         #orderModal .modal-card{width:min(980px,96vw);max-height:94dvh;display:flex;flex-direction:column}
-        #orderModal .modal-body{overflow:auto;min-height:0}
-        @media(min-width:800px){#orderModal .wk-pos-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:380px}}
-        @media(max-width:520px){.wk-pos-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:300px}.wk-pos-product-image{height:100px}#orderModal .modal-card{width:96vw;max-height:96dvh}.wk-image-preview{width:88px;height:76px;flex-basis:88px}}
+        #orderModal .modal-body{overflow:auto;min-height:0;padding-top:16px;padding-bottom:18px}
+        @media(min-width:800px){#orderModal .wk-pos-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:min(440px,52vh)}}
+        @media(max-width:520px){.wk-pos-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:min(360px,46vh)}.wk-pos-product-image{height:104px}#orderModal .modal-card{width:96vw;max-height:96dvh}.wk-image-preview{width:88px;height:76px;flex-basis:88px}}
 
 
         /* POS card rendering fix: avoid collapsed/line-only buttons on mobile Chrome */
-        #wkPOSMenuGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:stretch!important}
-        #wkPOSMenuGrid .wk-pos-product{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;width:100%!important;min-width:0!important;min-height:176px!important;height:auto!important;padding:0!important;border:1px solid var(--border)!important;border-radius:14px!important;overflow:hidden!important;background:var(--card)!important;color:var(--text)!important;text-align:left!important;white-space:normal!important;line-height:normal!important}
-        #wkPOSMenuGrid .wk-pos-product-image{display:block!important;position:relative!important;width:100%!important;height:112px!important;min-height:112px!important;flex:0 0 112px!important;overflow:hidden!important;background:linear-gradient(145deg,#123D32,#1D6652 65%,#C8A04D)!important}
+        #wkPOSMenuGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:stretch!important;align-content:start!important;padding:10px 6px 16px!important;max-height:min(420px,50vh)!important;overflow-y:auto!important;scroll-padding-block:12px!important;box-sizing:border-box!important}
+        #wkPOSMenuGrid .wk-pos-product{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;width:100%!important;min-width:0!important;min-height:192px!important;height:auto!important;padding:0!important;border:1px solid var(--border)!important;border-radius:14px!important;overflow:visible!important;background:var(--card)!important;color:var(--text)!important;text-align:left!important;white-space:normal!important;line-height:normal!important}
+        #wkPOSMenuGrid .wk-pos-product-image{display:block!important;position:relative!important;width:100%!important;height:112px!important;min-height:112px!important;flex:0 0 112px!important;overflow:hidden!important;border-radius:13px 13px 0 0!important;background:linear-gradient(145deg,#123D32,#1D6652 65%,#C8A04D)!important}
         #wkPOSMenuGrid .wk-pos-product-image>img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
         #wkPOSMenuGrid .wk-pos-placeholder{display:flex!important;width:100%!important;height:100%!important;min-height:112px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;background:linear-gradient(145deg,#123D32,#1D6652 65%,#C8A04D)!important;color:#fff!important}
         #wkPOSMenuGrid .wk-pos-placeholder span{display:block!important;font-size:30px!important;line-height:1!important;font-weight:950!important;letter-spacing:2px!important;color:#fff!important}
         #wkPOSMenuGrid .wk-pos-placeholder small{display:block!important;font-size:10px!important;line-height:1.2!important;color:#fff!important;opacity:.9!important}
-        #wkPOSMenuGrid .wk-pos-product-info{display:flex!important;flex-direction:column!important;gap:5px!important;flex:1 1 auto!important;min-height:58px!important;padding:9px!important;background:var(--card)!important}
-        #wkPOSMenuGrid .wk-pos-product-info b{display:block!important;font-size:11px!important;line-height:1.3!important;min-height:28px!important;white-space:normal!important;color:var(--text)!important}
-        #wkPOSMenuGrid .wk-pos-product-info span{display:block!important;font-size:11px!important;font-weight:900!important;color:var(--emerald)!important}
+        #wkPOSMenuGrid .wk-pos-product-info{display:flex!important;flex-direction:column!important;gap:6px!important;flex:1 1 auto!important;min-height:72px!important;padding:10px 10px 12px!important;border-radius:0 0 13px 13px!important;background:var(--card)!important}
+        #wkPOSMenuGrid .wk-pos-product-info b{display:block!important;font-size:11.5px!important;line-height:1.35!important;min-height:30px!important;white-space:normal!important;overflow-wrap:anywhere!important;color:var(--text)!important}
+        #wkPOSMenuGrid .wk-pos-product-info span{display:block!important;font-size:11.5px!important;font-weight:900!important;color:var(--emerald)!important}
         #wkPOSMenuGrid .wk-pos-format{z-index:1!important}
-        @media(min-width:800px){#wkPOSMenuGrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+        @media(min-width:800px){#wkPOSMenuGrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;max-height:min(440px,52vh)!important}}
 
 
 /* v1.4.2.16: readable contrast for highlighted panels and inventory controls */
@@ -1003,7 +1042,55 @@ html[data-wolu-theme="dark"] .btn-danger { background:#542B2B; color:#FFE3E3; bo
           .bnav-btn { min-width: 0; padding: 7px 1px 5px; gap: 3px; }
           .bnav-btn span { display:block; white-space:nowrap; font-size:10px; line-height:1.15; }
           .bnav-btn svg { width:19px; height:19px; flex:none; }
+          body.wk-operator-mode .bottom-nav {
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            justify-items: stretch;
+          }
+          body.wk-operator-mode .bottom-nav .bnav-btn {
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            margin: 0 auto;
+          }
         }
+        /* Khusus Role Operator: sembunyikan Dashboard, nominal/harga, reset/backup, kelola user & editor SOP/harga */
+        body:not(.wk-operator-mode) .wk-operator-bnav { display: none !important; }
+        body.wk-operator-mode #tab-dashboard,
+        body.wk-operator-mode .wk-admin-only,
+        body.wk-operator-mode .wk-finance-only,
+        body.wk-operator-mode .wk-step-admin-actions,
+        body.wk-operator-mode [data-wk-user-nav],
+        body.wk-operator-mode button[onclick*="openBackupModal"],
+        body.wk-operator-mode button[onclick*="openWkUserManager"],
+        body.wk-operator-mode button[onclick*="resetApplicationHistory"],
+        body.wk-operator-mode button[onclick*="askResetDefault"],
+        body.wk-operator-mode button[onclick*="resetCoreSopView"],
+        body.wk-operator-mode button[onclick*="openSopEditor"],
+        body.wk-operator-mode button[onclick*="editCoreSopStep"],
+        body.wk-operator-mode button[onclick*="deleteCoreSopStep"],
+        body.wk-operator-mode button[onclick*="copyHistoryEvalWA"],
+        body.wk-operator-mode button[onclick*="cycleOrderStatus"],
+        body.wk-operator-mode button[onclick*="openInvoicePreview"],
+        body.wk-operator-mode #histFiveBucketsBox,
+        body.wk-operator-mode .wk-material-actions,
+        body.wk-operator-mode .materials-header-add,
+        body.wk-operator-mode .materials-fab,
+        body.wk-operator-mode #customDPWrap,
+        body.wk-operator-mode #orderItemsContainer .oi-price,
+        body.wk-operator-mode .wk-pos-product-info > span,
+        body.wk-operator-mode #wkCoreSopRestoreList {
+          display: none !important;
+        }
+        body.wk-operator-mode #activeOrderControls .grid-3 { grid-template-columns: minmax(0, 1fr) !important; }
+        body.wk-operator-mode #historyOrderControls .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+        body.wk-operator-mode #tab-materials .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+        .wk-mat-group-head { width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-left: 4px solid var(--emerald); border-radius: 10px; background: var(--card); cursor: pointer; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 10px; transition: background .15s ease, border-color .15s ease; }
+        .wk-mat-group-head:hover { background: var(--emerald-soft); }
+        .wk-mat-group-head b { font-size: 13.5px; color: var(--emerald); letter-spacing: .01em; }
+        .wk-mat-group-arrow { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; font-size: 13px; color: var(--emerald); transition: transform .18s ease; flex: none; }
+        .wk-mat-group-head[aria-expanded="true"] .wk-mat-group-arrow { transform: rotate(90deg); }
+        #materialCategoryFilters { flex-wrap: wrap; gap: 6px; }
 
         /* WOLU role-based sign-in */
         body:not(.wk-authenticated) .app-shell,
@@ -1780,11 +1867,11 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                                 <div class="stat-label">Antrean Aktif</div>
                                 <div class="stat-val" id="kpiTotalOrders">0</div>
                             </div>
-                            <div class="stat-card">
+                            <div class="stat-card wk-finance-only">
                                 <div class="stat-label">Omzet Aktif</div>
                                 <div class="stat-val" id="kpiTotalRevenue">Rp0</div>
                             </div>
-                            <div class="stat-card">
+                            <div class="stat-card wk-finance-only">
                                 <div class="stat-label">Belum Lunas</div>
                                 <div class="stat-val warn" id="kpiUnpaid">Rp0</div>
                             </div>
@@ -1839,7 +1926,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                                     <div class="stat-label">Order Selesai</div>
                                     <div class="stat-val" id="histCount">0</div>
                                 </div>
-                                <div class="subbox" style="text-align:center;">
+                                <div class="subbox wk-finance-only" style="text-align:center;">
                                     <div class="stat-label">Total Omzet</div>
                                     <div class="stat-val" id="histRevenue">Rp0</div>
                                 </div>
@@ -1881,7 +1968,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                                 <input type="checkbox" id="deductFromStock" onchange="renderShopping()" style="width:18px; min-height:18px;">
                                 <span style="font-size:12px; font-weight:600; color:var(--emerald);">Kurangi dengan Stok Tersedia (sembunyikan yang cukup)</span>
                             </label>
-                            <label class="soft-gold row-gap" style="cursor:pointer;">
+                            <label class="soft-gold row-gap wk-finance-only" style="cursor:pointer;">
                                 <input type="checkbox" id="showRealPriceCol" onchange="renderShopping()" style="width:18px; min-height:18px;">
                                 <span style="font-size:12px; font-weight:500;">Tampilkan kolom harga riil pasar (<span class="mono">| Riil: Rp......</span>)</span>
                             </label>
@@ -1890,7 +1977,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
 
                     <div class="card space-y-3">
                         <div class="row-between">
-                            <div>
+                            <div class="wk-finance-only">
                                 <div class="stat-label">Estimasi Modal Belanja</div>
                                 <div style="font-size:22px; font-weight:800; color:var(--emerald);" id="shoppingEstTotal">Rp0</div>
                             </div>
@@ -2013,15 +2100,20 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                                 <div class="stat-label">Perlu Restock</div>
                                 <div class="stat-val danger" id="matRestockCount">0</div>
                             </div>
-                            <div class="subbox" style="text-align:center;">
+                            <div class="subbox wk-finance-only" style="text-align:center;">
                                 <div class="stat-label">Nilai Stok Tersisa</div>
                                 <div class="stat-val" id="matTotalValue">Rp0</div>
                             </div>
                         </div>
+                        <div class="row-gap" style="align-items:center; flex-wrap:wrap;">
+                            <input type="search" id="materialSearchInput" placeholder="Cari nama atau kategori bahan..." oninput="handleMaterialSearch(this.value)" style="flex:1; min-width:200px; min-height:38px;">
+                            <button type="button" id="materialSearchClearBtn" class="btn btn-soft btn-sm hidden" onclick="clearMaterialSearch()">Hapus Cari</button>
+                            <span class="muted" id="materialFilteredCount" style="font-size:12px; white-space:nowrap;"></span>
+                        </div>
                         <div class="row-gap" id="materialCategoryFilters"></div>
-                        <p class="muted" style="font-size:12px;">Untuk mengubah harga beli (misalnya harga ayam atau beras naik), tekan Edit pada bahan lalu ubah Harga Beli dan Jumlah Kemasan. Resep/gramasi tidak berubah. Stok dapat diedit langsung pada kolom jumlah.</p>
+                        <p class="muted wk-finance-only" style="font-size:12px;">Untuk mengubah harga beli (misalnya harga ayam atau beras naik), tekan Edit pada bahan lalu ubah Harga Beli dan Jumlah Kemasan. Resep/gramasi tidak berubah. Stok dapat diedit langsung pada kolom jumlah.</p>
                     </div>
-                    <div id="materialsList" class="grid-inventory"></div>
+                    <div id="materialsList" class="space-y-4"></div>
                     <button type="button" class="materials-fab" onclick="openMaterialModal()" aria-label="Tambah bahan baru">
                         <span aria-hidden="true">＋</span><span> Bahan Baru</span>
                     </button>
@@ -2065,7 +2157,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                         <div class="row-between" style="flex-wrap:wrap;gap:8px;">
                             <div>
                                 <h3 class="title-md" style="margin:0;">EDITOR PACKAGING</h3>
-                                <p class="muted" style="margin:2px 0 0;">Atur kemasan per satuan terkecil (<b>1 Box</b> atau <b>1 Nampan</b>) dari Master Bahan kategori Kemasan &amp; Perlengkapan. Perubahan otomatis diterapkan ke seluruh menu Box/Nampan terkait, HPP &amp; Kalkulator Belanja tanpa mengubah order historis atau Master Resep Induk.</p>
+                                <p class="muted" style="margin:2px 0 0;">Atur kemasan per satuan terkecil (<b>1 Box</b>, <b>1 Nampan</b>, atau <b>1 Kiloan</b>) dari Master Bahan kategori Kemasan &amp; Perlengkapan. Perubahan otomatis diterapkan ke seluruh menu Box/Nampan/Kiloan terkait, HPP &amp; Kalkulator Belanja tanpa mengubah order historis atau Master Resep Induk.</p>
                             </div>
                             <span id="pkgEditorDirtyBadge" class="badge badge-amber hidden">Belum disimpan</span>
                         </div>
@@ -2270,6 +2362,10 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
             <span>Belanja</span>
         </button>
+        <button type="button" class="bnav-btn wk-operator-bnav" data-tab="cooking" onclick="switchTab('cooking')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            <span>Masak</span>
+        </button>
         <button type="button" class="bnav-btn" data-tab="masterdata" onclick="switchTab('masterdata')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Master</span></button>
         <button type="button" class="bnav-btn" data-tab="materials" onclick="switchTab('materials')">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
@@ -2294,12 +2390,12 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                 </div>
                 <button type="button" onclick="closeMobileDrawer()" style="color:#fff; font-size:20px;">✕</button>
             </div>
-            <button type="button" class="nav-item" onclick="switchTab('cooking'); closeMobileDrawer();"><svg class="drawer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-3-2-5-5-8 0 3-1 4-2 5-1-3-2-5-4-7 0 5-3 7-3 10a7 7 0 0 0 7 7Z"/></svg><span>Alur Masak (SOP)</span></button>
+            <button type="button" class="nav-item" data-mobile-tab="cooking" onclick="switchTab('cooking'); closeMobileDrawer();"><svg class="drawer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-3-2-5-5-8 0 3-1 4-2 5-1-3-2-5-4-7 0 5-3 7-3 10a7 7 0 0 0 7 7Z"/></svg><span>Alur Masak (SOP)</span></button>
             <button type="button" class="nav-item" data-mobile-tab="recipes" onclick="switchTab('recipes'); closeMobileDrawer();"><svg class="drawer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h11a3 3 0 0 1 3 3V21H8a3 3 0 0 1-3-3V3.5Z"/><path d="M5 17.5a3 3 0 0 1 3-3h11M9 7h6m-6 4h6"/></svg><span>Resep Induk</span></button>
-            <button type="button" class="nav-item" onclick="switchTab('hpp'); closeMobileDrawer();"><svg class="drawer-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2m4 0h2M8 15h2m4 0h2M8 19h2m4 0h2"/></svg><span>HPP &amp; Menu</span></button>
-            <button type="button" class="nav-item" onclick="switchTab('cashflow'); closeMobileDrawer();"><svg class="drawer-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20m-5 4h2"/></svg><span>Buku Kas Riil</span></button>
-            <button type="button" class="nav-item" onclick="switchTab('analytics'); closeMobileDrawer();"><svg class="drawer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V12m8 8V4m8 16v-6"/></svg><span>Smart Analytics</span></button>
-            <button type="button" class="nav-item" onclick="openBackupModal(); closeMobileDrawer();"><svg class="drawer-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Backup &amp; Reset</span></button>
+            <button type="button" class="nav-item" data-mobile-tab="hpp" onclick="switchTab('hpp'); closeMobileDrawer();"><svg class="drawer-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2m4 0h2M8 15h2m4 0h2M8 19h2m4 0h2"/></svg><span>HPP &amp; Menu</span></button>
+            <button type="button" class="nav-item" data-mobile-tab="cashflow" onclick="switchTab('cashflow'); closeMobileDrawer();"><svg class="drawer-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20m-5 4h2"/></svg><span>Buku Kas Riil</span></button>
+            <button type="button" class="nav-item" data-mobile-tab="analytics" onclick="switchTab('analytics'); closeMobileDrawer();"><svg class="drawer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V12m8 8V4m8 16v-6"/></svg><span>Smart Analytics</span></button>
+            <button type="button" class="nav-item wk-admin-only" onclick="openBackupModal(); closeMobileDrawer();"><svg class="drawer-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Backup &amp; Reset</span></button>
             <div style="margin-top:auto; padding-top:12px; border-top:1px solid rgba(255,255,255,0.15);">
                 <button type="button" onclick="openOrderModal(); closeMobileDrawer();" class="btn btn-gold" style="width:100%;">+ Buat Order Baru</button>
             </div>
@@ -2340,7 +2436,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                             <option value="Custom">Custom (Ketik Sendiri)</option>
                         </select>
                     </div>
-                    <div>
+                    <div class="wk-finance-only">
                         <label class="label">Status Pembayaran</label>
                         <select id="orderStatusInput" onchange="toggleCustomDPField()">
                             <option value="Belum DP">Belum DP</option>
@@ -2394,8 +2490,8 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                     </div>
                     <div id="orderItemsContainer" class="space-y-2"></div>
                 </div>
-                <div><label class="label">Ongkir (Rp)</label><input type="number" id="orderShippingInput" value="0" min="0"></div>
-                <div class="subbox space-y-2" style="border:1px solid var(--gold); background:var(--gold-soft);">
+                <div class="wk-finance-only"><label class="label">Ongkir (Rp)</label><input type="number" id="orderShippingInput" value="0" min="0"></div>
+                <div class="subbox space-y-2 wk-finance-only" style="border:1px solid var(--gold); background:var(--gold-soft);">
                     <div style="font-weight:800;color:var(--emerald);">PENYESUAIAN HARGA / KESEPAKATAN BUDGET</div>
                     <label class="label">Harga Kesepakatan Paket (Rp) — opsional</label>
                     <input type="number" id="orderAgreedPriceInput" min="0" step="1000" placeholder="Kosongkan jika pakai harga normal">
@@ -2623,7 +2719,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                 <div><label class="label">Promo Berakhir</label><input type="date" id="menuPromoEndInput"></div>
                 <div class="space-y-2" style="padding-top:10px;border-top:1px solid var(--border);">
                     <b style="font-size:12px;color:var(--emerald);">KOMPOSISI RESEP &amp; HPP — HANYA LIHAT</b>
-                    <p class="muted">Komposisi resep hanya dapat diedit melalui Master Resep Induk. HPP ditampilkan sebagai hasil perhitungan, bukan diedit manual.</p>
+                    <p class="muted">Komposisi resep hanya dapat diedit melalui Master Resep Induk. Komponen kemasan (<b>1 Box</b>, <b>1 Nampan</b>, <b>1 Kiloan</b>) dikelola melalui <b>EDITOR PACKAGING</b> di halaman HPP &amp; Menu. HPP ditampilkan sebagai hasil perhitungan, bukan diedit manual.</p>
                     <div id="menuIngredientsReadOnly" class="subbox muted" style="font-size:12px;max-height:180px;overflow:auto;">Komposisi akan ditampilkan di sini.</div>
                     <div class="grid-2"><div><label class="label">Metode Lauk (hanya lihat)</label><input id="menuCookingMethodInput" type="text" readonly></div><div><label class="label">Biaya Proses (hanya lihat)</label><input id="menuMethodCostInput" type="number" readonly></div></div>
                 </div>
@@ -3061,38 +3157,8 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
         }
 
         const DEFAULT_MENUS = generateAllDefaultMenus();
-        const DEFAULT_ORDERS = [
-            {
-                id: 'WK-2611-01', poDate: '2026-11-24', customer: 'eji', phone: '', date: '2026-11-24', time: '11:30',
-                method: 'Kurir Instan', status: 'Lunas', paidAmount: 410000, orderStage: 'Selesai', prodStatus: 'Selesai Masak',
-                address: '1 nampan kambing, 1 nampan ayam mix bakar goreng (Transfer BCA/Bank)', shipping: 0,
-                completed: true, completedAt: '2026-11-24',
-                items: [
-                    { variant: 'Kebuli', protein: 'Kambing', rice: 'Basmati', format: 'Nampan', qty: 1, price: 230000, isTotal: true },
-                    { variant: 'Kebuli', protein: 'Ayam', rice: 'Basmati', format: 'Nampan', qty: 1, price: 180000, isTotal: true }
-                ]
-            },
-            {
-                id: 'WK-2611-02', poDate: '2026-11-25', customer: 'jawer', phone: '', date: '2026-11-25', time: '11:30',
-                method: 'Kurir Instan', status: 'Lunas', paidAmount: 180000, orderStage: 'Selesai', prodStatus: 'Selesai Masak',
-                address: '1 nampan kebuli ayam bakar (Transfer BCA/Bank)', shipping: 0,
-                completed: true, completedAt: '2026-11-25',
-                items: [
-                    { variant: 'Kebuli', protein: 'Ayam', rice: 'Basmati', format: 'Nampan', qty: 1, price: 180000, isTotal: true }
-                ]
-            },
-            {
-                id: 'WK-2611-03', poDate: '2026-11-28', customer: 'Mas Budi', phone: '', date: '2026-12-06', time: '11:30',
-                method: 'Diantar Tim Wolu', status: 'Lunas', paidAmount: 705000, orderStage: 'Dikonfirmasi', prodStatus: 'Belum Dimasak',
-                address: 'Semua nasi @1kg: 1 ayam bakar, 1 kambing goreng, 1 polos (Tunai / Cash)', shipping: 0,
-                completed: false,
-                items: [
-                    { variant: 'Kebuli', protein: 'Ayam', rice: 'Pera', format: 'Kiloan', qty: 1, price: 175000, isTotal: true },
-                    { variant: 'Mandhi', protein: 'Kambing', rice: 'Pera', format: 'Kiloan', qty: 1, price: 240000, isTotal: true },
-                    { variant: 'Biryani', protein: 'Kambing', rice: 'Pera', format: 'Kiloan', qty: 1, price: 290000, isTotal: true }
-                ]
-            }
-        ];
+        // Baseline order awal dikosongkan agar reset / localStorage kosong tidak menyuntikkan ulang data uji
+        const DEFAULT_ORDERS = [];
 
         const DEFAULT_CASHFLOW = [
             { id: 'cf_1', date: '2026-11-25', type: 'out', category: 'Beras & Bumbu Rempah', desc: 'tokopedia - bumbu kebuli 200gr', amount: 39588 },
@@ -3221,7 +3287,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                 menuCategories: ['Box','Nampan','Kiloan','Gidir','Lauk Tambahan','Menu Khusus'],
                 archivedMenuCategories: [],
                 dailyQuotaLimit: 30,
-                orders: JSON.parse(JSON.stringify(DEFAULT_ORDERS)),
+                orders: Array.isArray(DEFAULT_ORDERS) ? JSON.parse(JSON.stringify(DEFAULT_ORDERS)) : [],
                 materials: JSON.parse(JSON.stringify(DEFAULT_MATERIALS)),
                 menus: JSON.parse(JSON.stringify(DEFAULT_MENUS)),
                 currentBatchId: generateUniqueId('batch'),
@@ -4514,10 +4580,28 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
             const box = document.getElementById('globalSearchResults');
             if (box) box.classList.add('hidden');
         }
+        function wkIsOperatorNow() {
+            if (document.body && document.body.classList.contains('wk-operator-mode')) return true;
+            const supaRole = window.wkCurrentSupaUser && window.wkCurrentSupaUser.role;
+            if (supaRole === 'operator') return true;
+            if (supaRole === 'admin' || supaRole === 'admin_utama') return false;
+            try {
+                const s = JSON.parse(sessionStorage.getItem('wk_session_v1') || localStorage.getItem('wk_session_v1') || 'null');
+                if (s && (s.supaRole === 'operator' || s.role === 'operator')) return true;
+                if (s && (s.supaRole === 'admin' || s.supaRole === 'admin_utama' || s.role === 'admin')) return false;
+            } catch (_) {}
+            return !!(document.body && document.body.dataset.wkRole === 'operator');
+        }
+        window.wkIsOperatorMode = wkIsOperatorNow;
+
         function selectGlobalSearchResult(tab, resetCat) {
             closeGlobalSearchDropdown();
+            if (wkIsOperatorNow() && !['orders', 'shopping', 'cooking', 'materials'].includes(tab)) {
+                showToast('Menu ini khusus Admin.');
+                return;
+            }
             if (tab === 'materials' && resetCat && state.materialCat !== 'Semua') {
-                commitUiPreferences({ materialCat: 'Semua', activeTab: 'materials' }, () => renderTabDomOnly('materials'), () => renderTabDomOnly(state.activeTab || 'dashboard'));
+                commitUiPreferences({ materialCat: 'Semua', activeTab: 'materials' }, () => renderTabDomOnly('materials'), () => renderTabDomOnly(state.activeTab || 'orders'));
                 return;
             }
             if (tab === 'hpp' && resetCat && state.menuCat !== 'Semua') {
@@ -4534,10 +4618,11 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                 box.innerHTML = '';
                 return;
             }
+            const isOp = wkIsOperatorNow();
             const matMatches = (state.materials || []).filter(m => (m.name + ' ' + (m.category || '') + ' ' + (m.unit || '')).toLowerCase().includes(q)).slice(0, 5);
-            const menuMatches = (state.menus || []).filter(m => (m.name + ' ' + (m.category || '') + ' ' + (m.note || '')).toLowerCase().includes(q)).slice(0, 5);
+            const menuMatches = isOp ? [] : (state.menus || []).filter(m => (m.name + ' ' + (m.category || '') + ' ' + (m.note || '')).toLowerCase().includes(q)).slice(0, 5);
             const ordMatches = (state.orders || []).filter(o => (o.customer + ' ' + o.id + ' ' + (o.address || '') + ' ' + (o.items || []).map(i => i.name || '').join(' ')).toLowerCase().includes(q)).slice(0, 5);
-            const cfMatches = (state.cashflow || []).filter(c => ((c.desc || '') + ' ' + (c.category || '')).toLowerCase().includes(q)).slice(0, 4);
+            const cfMatches = isOp ? [] : (state.cashflow || []).filter(c => ((c.desc || '') + ' ' + (c.category || '')).toLowerCase().includes(q)).slice(0, 4);
 
             let chunks = '';
             if (matMatches.length) {
@@ -4550,14 +4635,14 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
             }
             if (ordMatches.length) {
                 chunks += `<div class="gs-group-title">Order &amp; PO (${ordMatches.length})</div>` +
-                    ordMatches.map(o => `<button type="button" class="gs-item" onclick="selectGlobalSearchResult('orders', false)"><span><b>${escHtml(o.customer)}</b> <span class="muted">(${escHtml(o.date || '-')})</span></span><span class="badge badge-amber">${escHtml(o.status)}</span></button>`).join('');
+                    ordMatches.map(o => `<button type="button" class="gs-item" onclick="selectGlobalSearchResult('orders', false)"><span><b>${escHtml(o.customer)}</b> <span class="muted">(${escHtml(o.date || '-')})</span></span>${isOp ? '' : `<span class="badge badge-amber">${escHtml(o.status)}</span>`}</button>`).join('');
             }
             if (cfMatches.length) {
                 chunks += `<div class="gs-group-title">Buku Kas (${cfMatches.length})</div>` +
                     cfMatches.map(c => `<button type="button" class="gs-item" onclick="selectGlobalSearchResult('cashflow', false)"><span>${escHtml(c.desc)}</span><span class="muted">${rp(c.amount)}</span></button>`).join('');
             }
             if (!chunks) {
-                chunks = `<div style="padding:10px 12px; font-size:12px; color:var(--muted);">Tidak ada hasil untuk "<b>${escHtml(q)}</b>" di Order, Bahan, Menu, maupun Kas.</div>`;
+                chunks = `<div style="padding:10px 12px; font-size:12px; color:var(--muted);">Tidak ada hasil untuk "<b>${escHtml(q)}</b>"${isOp ? ' di Order maupun Bahan.' : ' di Order, Bahan, Menu, maupun Kas.'}</div>`;
             }
             box.innerHTML = chunks;
             box.classList.remove('hidden');
@@ -4588,12 +4673,15 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
         }
 
         function renderNotifications() {
+            const isOp = wkIsOperatorNow();
             const alerts = [];
-            const active = state.orders.filter(o => !o.completed && !o.cancelled);
-            active.forEach(o => {
-                const unpaid = Math.max(0, orderTotal(o) - calcOrderPaid(o));
-                if (unpaid > 0) alerts.push({ type: 'warn', text: `Order ${o.customer} (${o.date}) belum lunas ${rp(unpaid)}`, action: "switchTab('orders'); toggleNotifPanel(false);" });
-            });
+            if (!isOp) {
+                const active = state.orders.filter(o => !o.completed && !o.cancelled);
+                active.forEach(o => {
+                    const unpaid = Math.max(0, orderTotal(o) - calcOrderPaid(o));
+                    if (unpaid > 0) alerts.push({ type: 'warn', text: `Order ${o.customer} (${o.date}) belum lunas ${rp(unpaid)}`, action: "switchTab('orders'); toggleNotifPanel(false);" });
+                });
+            }
             const restock = state.materials.filter(m => (Number(m.stock) || 0) <= (Number(m.minStock) || 0));
             if (restock.length) {
                 alerts.push({ type: 'danger', text: `${restock.length} bahan stoknya kosong atau di bawah batas minimum`, action: "jumpToLowStock(); toggleNotifPanel(false);" });
@@ -4602,16 +4690,17 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
             body.innerHTML = alerts.length ? alerts.map(a => `
                 <button type="button" onclick="${a.action}" class="${a.type === 'danger' ? 'soft-danger' : 'soft-gold'}" style="width:100%; text-align:left; font-size:12px;">
                     ${a.text}
-                </button>`).join('') : '<div class="muted" style="text-align:center; padding:12px;">Semua order lunas &amp; stok aman.</div>';
+                </button>`).join('') : `<div class="muted" style="text-align:center; padding:12px;">${isOp ? 'Semua stok bahan aman.' : 'Semua order lunas &amp; stok aman.'}</div>`;
         }
 
         function updateBadges() {
+            const isOp = wkIsOperatorNow();
             const activeCount = state.orders.filter(o => !o.completed && !o.cancelled).length;
             const lowCount = state.materials.filter(m => (Number(m.stock) || 0) <= (Number(m.minStock) || 0)).length;
             const ob = document.getElementById('sbOrderBadge'); if (ob) ob.textContent = activeCount;
             const sb = document.getElementById('sbStockBadge'); if (sb) sb.textContent = lowCount;
 
-            const unpaidCnt = state.orders.filter(o => !o.completed && !o.cancelled && (orderTotal(o) - calcOrderPaid(o)) > 0).length;
+            const unpaidCnt = isOp ? 0 : state.orders.filter(o => !o.completed && !o.cancelled && (orderTotal(o) - calcOrderPaid(o)) > 0).length;
             const totalNotif = unpaidCnt + (lowCount > 0 ? 1 : 0);
             const nb = document.getElementById('notifCountBadge');
             if (nb) {
@@ -4831,7 +4920,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                     const prod = o.prodStatus || 'Belum Dimasak';
                     const itemsHtml = (o.items || []).map(it => {
                         const lineTot = it.isTotal ? (Number(it.price) || 0) : ((Number(it.qty) || 0) * (Number(it.price) || 0));
-                        return `<div class="row-between" style="font-size:12.5px;"><span>• ${escHtml(it.qty)}x ${escHtml(it.format)} ${escHtml(it.variant)} ${escHtml(it.protein)} (${escHtml(it.rice)})</span><b>${rp(lineTot)}</b></div>`;
+                        return `<div class="row-between" style="font-size:12.5px;"><span>• ${escHtml(it.qty)}x ${escHtml(it.format)} ${escHtml(it.variant)} ${escHtml(it.protein)} (${escHtml(it.rice)})</span><b class="wk-finance-only">${rp(lineTot)}</b></div>`;
                     }).join('');
                     return `
                     <div class="card space-y-3">
@@ -4839,14 +4928,14 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                             <div>
                                 <div class="row-gap" style="margin-bottom:4px;">
                                     <span class="mono" style="font-size:11.5px; font-weight:800; color:var(--gold);">#${escHtml(o.id)}</span>
-                                    <span class="badge ${payBadge}">${escHtml(o.status)}</span>
+                                    <span class="badge ${payBadge} wk-finance-only">${escHtml(o.status)}</span>
                                     <span class="badge badge-blue">${escHtml(stage)}</span>
                                     <span class="badge badge-gray">${escHtml(prod)}</span>
                                 </div>
                                 <div style="font-size:16px; font-weight:800;">${escHtml(o.customer)}</div>
                                 <div class="muted">${escHtml(o.date)} • ${escHtml(o.time)} WIB • ${escHtml(o.method)}</div>
                             </div>
-                            <div style="text-align:right;">
+                            <div class="wk-finance-only" style="text-align:right;">
                                 <div style="font-size:17px; font-weight:800; color:var(--emerald);">${rp(tot)}</div>
                                 ${rem > 0 ? `<div style="font-size:11px; color:#B45309; font-weight:700;">Sisa: ${rp(rem)}</div>` : ''}
                                 <button type="button" onclick="cycleOrderStatus(decodeURIComponent('${encodeURIComponent(String(o.id))}'))" style="font-size:11px; color:var(--emerald); text-decoration:underline;">Ubah Pembayaran</button>
@@ -4854,7 +4943,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                         </div>
                         <div class="subbox space-y-2">
                             ${itemsHtml}
-                            ${o.shipping ? `<div class="row-between muted" style="padding-top:6px; border-top:1px solid var(--border);"><span>Ongkir</span><span>${rp(o.shipping)}</span></div>` : ''}
+                            ${o.shipping ? `<div class="row-between muted wk-finance-only" style="padding-top:6px; border-top:1px solid var(--border);"><span>Ongkir</span><span>${rp(o.shipping)}</span></div>` : ''}
                         </div>
                         ${o.address ? `<div class="muted">Catatan: ${escHtml(o.address)}</div>` : ''}
                         <div class="row-between">
@@ -4862,7 +4951,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                             <div class="row-gap">
                                 <button type="button" onclick="copyDriverLabel(decodeURIComponent('${encodeURIComponent(String(o.id))}'))" class="btn btn-soft btn-sm">Label Driver</button>
                                 <button type="button" onclick="completeOrder(decodeURIComponent('${encodeURIComponent(String(o.id))}'))" class="btn btn-gold btn-sm">Selesai</button>
-                                <button type="button" onclick="openInvoicePreview(decodeURIComponent('${encodeURIComponent(String(o.id))}'))" class="btn btn-primary btn-sm">Invoice</button>
+                                <button type="button" onclick="openInvoicePreview(decodeURIComponent('${encodeURIComponent(String(o.id))}'))" class="btn btn-primary btn-sm wk-finance-only">Invoice</button>
                                 <button type="button" onclick="openOrderModal(decodeURIComponent('${encodeURIComponent(String(o.id))}'))" class="btn btn-outline btn-sm">Edit</button>
                                 <button type="button" onclick="askDeleteOrder(decodeURIComponent('${encodeURIComponent(String(o.id))}'))" class="btn btn-danger btn-sm">Batalkan</button>
                             </div>
@@ -4913,7 +5002,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                     <div class="card space-y-2">
                         <div class="row-between">
                             <div><span class="mono" style="font-size:11px; color:var(--gold); font-weight:700;">#${escHtml(o.id)}</span> <span class="badge ${o.cancelled ? 'badge-red' : 'badge-green'}">${o.cancelled ? 'Dibatalkan' : 'Selesai'}</span><div style="font-weight:800;">${escHtml(o.customer)}</div><div class="muted">${escHtml(o.date)} • ${itemsHtml}</div></div>
-                            <b style="font-size:15px; color:var(--emerald);">${rp(orderTotal(o))}</b>
+                            <b class="wk-finance-only" style="font-size:15px; color:var(--emerald);">${rp(orderTotal(o))}</b>
                         </div>
                         ${o.cancelled ? `<div class="soft-danger muted">Order dibatalkan pada ${escHtml(o.cancelledAt || '-')} • ${escHtml(o.cancelReason || 'Tanpa alasan')}</div>` : revBox}
                         <div class="row-gap" style="justify-content:flex-end;">
@@ -4945,7 +5034,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                         <div class="muted">${escHtml(c.address)}</div>
                     </div>
                     <div style="text-align:right;">
-                        <div style="font-size:15px; font-weight:800; color:var(--emerald);">${rp(c.totalSpend)}</div>
+                        <div class="wk-finance-only" style="font-size:15px; font-weight:800; color:var(--emerald);">${rp(c.totalSpend)}</div>
                         <button type="button" onclick="repeatCustomerOrder(decodeURIComponent('${encodeURIComponent(c.key)}'))" class="btn btn-primary btn-sm" style="margin-top:6px;">Repeat Order</button>
                     </div>
                 </div>`).join('') : '<div class="empty-state"><h3 class="title-md">Belum ada data pelanggan</h3></div>';
@@ -5062,7 +5151,8 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
         };
         function lookupCatalogTotal(variant, protein, rice, format, qty) {
             const q = Math.max(1, Number(qty) || 1);
-            const pIdx = protein === 'Polos' ? 0 : (protein.includes('Kambing') ? 2 : 1);
+            const pStr = String(protein || '');
+            const pIdx = /^polos$/i.test(pStr.trim()) ? 0 : (/kambing/i.test(pStr) ? 2 : 1);
             const isBM = variant === 'Biryani' || variant === 'Mandhi';
             if (format === 'Box') {
                 const u = rice === 'Pera' ? (isBM ? (pIdx === 2 ? 48000 : 33000) : (pIdx === 2 ? 43000 : 28000)) : (isBM ? (pIdx === 2 ? 50000 : 35000) : (pIdx === 2 ? 45000 : 30000));
@@ -5085,6 +5175,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
             return total;
         }
         function handleOrderItemSelectionChange(el) {
+            if (el && el.tagName === 'SELECT') el.title = el.value || 'Pilih…';
             const row = el.closest('.item-row');
             if (!row) return;
             // Once a menu card's selectors are changed manually, its original menu identity
@@ -5110,6 +5201,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                     const qty = Math.max(1, Number(row.querySelector('.oi-qty').value) || 1);
                     const unitPrice = Number(row.dataset.menuSellPriceAtOrder || customMenu?.sellPrice || 0) || 0;
                     row.querySelector('.oi-price').value = unitPrice * qty;
+                    if (typeof updateOrderItemSubtotal === 'function') updateOrderItemSubtotal(row.querySelector('.oi-price'));
                     return;
                 }
             }
@@ -5119,6 +5211,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                 row.querySelector('.oi-variant').value, row.querySelector('.oi-protein').value,
                 row.querySelector('.oi-rice').value, format, qty
             );
+            if (typeof updateOrderItemSubtotal === 'function') updateOrderItemSubtotal(row.querySelector('.oi-price'));
             if (format === 'Kiloan' && qty > 29) showToast('Harga Kiloan resmi hanya tersedia sampai 29 kg. Untuk 30 kg gunakan format Gidir.');
         }
 
@@ -5128,9 +5221,22 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
             const menu = item.menuId ? (state.menus || []).find(m => m.id === item.menuId) : null;
             const isCustom = !!(item.menuId && !parsePOSMenuId(item.menuId));
             const v = item.variant || (isBlank ? '' : 'Kebuli');
-            const rawProtein = item.protein || (isBlank ? '' : 'Ayam');
+            const rawProtein = String(item.protein || (isBlank ? '' : 'Ayam'));
+            const proteinHint = rawProtein + ' ' + String(item.menuNameAtOrder || menu?.name || '');
             const savedMethod = String(item.cookingMethod || item.menuCookingMethodAtOrder || menu?.cookingMethod || '').toLowerCase();
-            const p = isBlank ? '' : (rawProtein === 'Polos' ? 'Polos' : /bakar/.test(rawProtein + ' ' + savedMethod) ? (rawProtein.includes('Kambing') ? 'Kambing Bakar' : 'Ayam Bakar') : /goreng/.test(rawProtein + ' ' + savedMethod) ? (rawProtein.includes('Kambing') ? 'Kambing Goreng' : 'Ayam Goreng') : (rawProtein === 'Kambing' ? 'Kambing Bakar' : rawProtein === 'Ayam' ? 'Ayam Bakar' : rawProtein));
+            const isPolosHint = /^polos$/i.test(rawProtein.trim());
+            const isKambingHint = /kambing/i.test(proteinHint);
+            const isAyamHint = /ayam/i.test(proteinHint);
+            const methodText = (rawProtein + ' ' + savedMethod).toLowerCase();
+            const hasBakar = /bakar/i.test(methodText);
+            const hasGoreng = /goreng/i.test(methodText);
+            let p = '';
+            if (!isBlank) {
+                if (isPolosHint) p = 'Polos';
+                else if (isKambingHint) p = hasGoreng && !hasBakar ? 'Kambing Goreng' : 'Kambing Bakar';
+                else if (isAyamHint) p = hasGoreng && !hasBakar ? 'Ayam Goreng' : 'Ayam Bakar';
+                else p = rawProtein;
+            }
             const r = item.rice || (isBlank ? '' : 'Basmati');
             const f = item.format || (isBlank ? '' : 'Kiloan');
             const q = item.qty || 1;
@@ -5144,19 +5250,32 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
             div.dataset.menuCookingMethod = item.menuCookingMethodAtOrder || menu?.cookingMethod || '';
             div.dataset.menuSellPriceAtOrder = Number(item.menuSellPriceAtOrder ?? menu?.sellPrice ?? (Number(item.price)||0) / Math.max(1, Number(item.qty)||1)) || 0;
             div.dataset.menuMethodCostAtOrder = Number(item.menuMethodCostAtOrder ?? menu?.methodCost ?? 0) || 0;
-            const customLabel = isCustom ? `<div class="muted" style="grid-column:1/-1;"><b>${escHtml(menu?.name || item.menuNameAtOrder || 'Menu custom')}</b> · ${escHtml(menu?.category || item.menuCategoryAtOrder || 'Menu khusus')} · Harga saat order ${rp(Number(item.menuSellPriceAtOrder ?? menu?.sellPrice ?? 0)||0)}</div>` : '';
+            const customLabel = isCustom ? `<div class="muted" style="font-size:12px;"><b>${escHtml(menu?.name || item.menuNameAtOrder || 'Menu custom')}</b> · ${escHtml(menu?.category || item.menuCategoryAtOrder || 'Menu khusus')}<span class="wk-finance-only"> · Harga saat order ${rp(Number(item.menuSellPriceAtOrder ?? menu?.sellPrice ?? 0)||0)}</span></div>` : '';
             const opts = (values, selected) => values.map(x => `<option value="${escHtml(x)}" ${selected===x?'selected':''}>${escHtml(x)}</option>`).join('');
             const blankOpt = '<option value="" disabled '+(isBlank?'selected':'')+'>Pilih…</option>';
+            const stdProteinOpts = ['Ayam Bakar','Ayam Goreng','Kambing Bakar','Kambing Goreng','Polos'];
+            const proteinOpts = (!isBlank && p && !stdProteinOpts.includes(p)) ? [p, ...stdProteinOpts] : stdProteinOpts;
             div.innerHTML = `
                 ${customLabel}
-                <select class="oi-variant" ${isCustom?'disabled':''} ${isBlank?'required':''} onchange="handleOrderItemSelectionChange(this)">${isBlank?blankOpt:''}${opts(['Kebuli','Biryani','Mandhi'],v)}</select>
-                <select class="oi-protein" ${isCustom?'disabled':''} ${isBlank?'required':''} onchange="handleOrderItemSelectionChange(this)">${isBlank?blankOpt:''}${opts(['Ayam Bakar','Ayam Goreng','Kambing Bakar','Kambing Goreng','Polos'],p)}</select>
-                <select class="oi-rice" ${isCustom?'disabled':''} ${isBlank?'required':''} onchange="handleOrderItemSelectionChange(this)">${isBlank?blankOpt:''}${opts(['Basmati','Pera'],r)}</select>
-                <select class="oi-format" ${isCustom?'disabled':''} ${isBlank?'required':''} onchange="handleOrderItemSelectionChange(this)">${isBlank?blankOpt:''}${opts(['Kiloan','Nampan','Box','Gidir'],f)}</select>
-                <input type="number" class="oi-qty" value="${q}" min="1" oninput="autoFillItemPrice(this)" title="Jumlah">
-                <input type="number" class="oi-price" value="${totPrice}" min="0" title="Total Harga Baris (Rp)">
-                <button type="button" onclick="this.closest('.item-row').remove()" style="color:#DC2626; font-weight:800; padding:4px 8px;" aria-label="Hapus item">✕</button>`;
+                <div class="item-row-top">
+                    <label class="oi-field"><span>Menu</span><select class="oi-variant" title="${escHtml(v || 'Pilih menu')}" ${isCustom?'disabled':''} ${isBlank?'required':''} onchange="handleOrderItemSelectionChange(this)">${isBlank?blankOpt:''}${opts(['Kebuli','Biryani','Mandhi'],v)}</select></label>
+                    <label class="oi-field oi-field-protein"><span>Lauk / Protein</span><select class="oi-protein" title="${escHtml(p || 'Pilih lauk / protein')}" ${isCustom?'disabled':''} ${isBlank?'required':''} onchange="handleOrderItemSelectionChange(this)">${isBlank?blankOpt:''}${opts(proteinOpts,p)}</select></label>
+                    <label class="oi-field"><span>Beras</span><select class="oi-rice" title="${escHtml(r || 'Pilih beras')}" ${isCustom?'disabled':''} ${isBlank?'required':''} onchange="handleOrderItemSelectionChange(this)">${isBlank?blankOpt:''}${opts(['Basmati','Pera'],r)}</select></label>
+                    <label class="oi-field oi-field-format"><span>Kemasan</span><select class="oi-format" title="${escHtml(f || 'Pilih kemasan')}" ${isCustom?'disabled':''} ${isBlank?'required':''} onchange="handleOrderItemSelectionChange(this)">${isBlank?blankOpt:''}${opts(['Kiloan','Nampan','Box','Gidir'],f)}</select></label>
+                </div>
+                <div class="item-row-bottom">
+                    <label class="oi-field oi-field-qty"><span>Qty</span><input type="number" class="oi-qty" value="${q}" min="1" oninput="autoFillItemPrice(this)" title="Jumlah"></label>
+                    <label class="oi-field oi-field-price wk-finance-only"><span>Total Harga Baris (Rp)</span><input type="number" class="oi-price" value="${totPrice}" min="0" oninput="updateOrderItemSubtotal(this)" title="Total Harga Baris (Rp)"></label>
+                    <div class="oi-field oi-field-subtotal wk-finance-only"><span>Subtotal</span><b class="oi-subtotal">${rp(totPrice)}</b></div>
+                    <button type="button" class="oi-remove-btn" onclick="this.closest('.item-row').remove()" aria-label="Hapus item">✕ Hapus</button>
+                </div>`;
             container.appendChild(div);
+        }
+        function updateOrderItemSubtotal(el) {
+            const row = el && el.closest ? el.closest('.item-row') : null;
+            if (!row) return;
+            const sub = row.querySelector('.oi-subtotal');
+            if (sub) sub.textContent = rp(Number(row.querySelector('.oi-price')?.value) || 0);
         }
 
         // WOLU POS MENU PICKER + COMPRESSED MENU THUMBNAILS
@@ -5250,7 +5369,20 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
         function posAddMenu(menuId) {
             const menu = (state.menus || []).find(m => m.id === menuId);
             if (!menu || menu.active === false) return;
-            const p = parsePOSMenuId(menuId) || {variant:'Menu Custom', protein:menu.name, rice:'Basmati', format:menu.category || 'Menu Khusus'};
+            const parsed = parsePOSMenuId(menuId);
+            let p = parsed;
+            if (!p) {
+                const nameStr = String(menu.name || '');
+                const methodStr = String(menu.cookingMethod || '');
+                const hasGoreng = /goreng/i.test(methodStr + ' ' + nameStr);
+                const hasBakar = /bakar/i.test(methodStr + ' ' + nameStr);
+                const detectedProtein = /kambing/i.test(nameStr)
+                    ? (hasGoreng && !hasBakar ? 'Kambing Goreng' : 'Kambing Bakar')
+                    : /ayam/i.test(nameStr)
+                        ? (hasGoreng && !hasBakar ? 'Ayam Goreng' : 'Ayam Bakar')
+                        : /polos/i.test(nameStr) ? 'Polos' : nameStr;
+                p = { variant: 'Menu Custom', protein: detectedProtein, rice: /pera/i.test(nameStr) ? 'Pera' : 'Basmati', format: menu.category || 'Menu Khusus' };
+            }
             addOrderItemRow({ ...p, qty:1, price:Number(menu.sellPrice)||0, isTotal:true, menuId:menu.id, menuNameAtOrder:menu.name, menuCategoryAtOrder:menu.category, menuRecipeAtOrder:menu.ingredients, menuCookingMethodAtOrder:menu.cookingMethod, menuSellPriceAtOrder:Number(menu.sellPrice)||0, menuMethodCostAtOrder:Number(menu.methodCost)||0 });
             showToast(`${menu.name} ditambahkan ke pesanan`);
         }
@@ -5329,7 +5461,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
             const items = itemRows.map(r => ({
                 variant: r.querySelector('.oi-variant').value,
                 protein: r.querySelector('.oi-protein').value,
-                cookingMethod: r.querySelector('.oi-protein').value.includes('Goreng') ? 'Goreng' : (r.querySelector('.oi-protein').value.includes('Bakar') ? 'Bakar' : 'Polos'),
+                cookingMethod: /goreng/i.test(r.querySelector('.oi-protein').value) ? 'Goreng' : (/bakar/i.test(r.querySelector('.oi-protein').value) ? 'Bakar' : 'Polos'),
                 rice: r.querySelector('.oi-rice').value,
                 format: r.querySelector('.oi-format').value,
                 qty: Number(r.querySelector('.oi-qty').value) || 1,
@@ -5763,7 +5895,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                 const scale = formatFactor(b.format);
                 if (units <= 0) return;
                 const protein = String(b.protein || '');
-                const prot = protein.includes('Ayam') ? 'Ayam' : (protein.includes('Kambing') ? 'Kambing' : 'Polos');
+                const prot = /kambing/i.test(protein) ? 'Kambing' : (/ayam/i.test(protein) ? 'Ayam' : 'Polos');
                 const method = b.cookingMethod || (protein.includes('Bakar') ? 'Bakar' : (protein.includes('Goreng') ? 'Goreng' : 'Belum ditentukan'));
                 const savedMenu = findSavedMenuForBatch(b, prot);
                 const recipeMenu = savedMenu ? Object.assign({}, savedMenu, { cookingMethod: method, riceType: b.rice }) : { name: `${b.variant} ${prot} ${b.rice}`, category: b.format, riceType: b.rice, cookingMethod: method, ingredients: [] };
@@ -5792,17 +5924,23 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                     : (savedMenu ? (savedMenu.ingredients||[]).map(ing => ({matId:ing.matId,qty:(Number(ing.qty)||0)/menuRiceKg(recipeMenu)*scale*units,unit:ing.unit})) : buildRecipe(b.variant, prot, b.rice, scale, b.format, method).map(ing => ({ matId: ing.matId, qty: ing.qty * units })));
                 // If no saved product exists, retain the legacy packaging recipe rows while food composition still comes from Master Recipe.
                 if (!savedMenu && srcList.length) {
-                    const packageIds = new Set(['tampah','kardus','cup_acar','cup_sambal','stiker_segel','stiker_bulat','lunchbox','sendok','tampah_285','kardus_30']);
+                    const packageIds = new Set(['tampah','kardus','cup_acar','cup_sambal','stiker_segel','stiker_bulat','lunchbox','sendok','tampah_285','kardus_30','alu_foil','wrapping']);
                     buildRecipe(b.variant, prot, b.rice, scale, b.format, method).filter(x => packageIds.has(x.matId)).forEach(x => recipe.push({matId:x.matId,qty:x.qty*units,group:'Kemasan'}));
                 }
                 // wkEffectiveIngredients already merges the selected rice recipe and its variant-specific glaze.
                 // Do not append a second legacy glaze here; that would double-count Bakar ingredients.
                 const effectiveRecipe = recipe;
                 // Kiloan: kemasan hanya untuk order 1 kg & 2 kg; >=3 kg wadah milik sendiri/dipinjamkan.
-                const PACK_IDS = ['tampah', 'kardus', 'cup_acar', 'cup_sambal', 'stiker_segel', 'stiker_bulat'];
+                const PACK_IDS = ['tampah', 'kardus', 'cup_acar', 'cup_sambal', 'stiker_segel', 'stiker_bulat', 'alu_foil', 'wrapping'];
                 const skipPack = b.format === 'Kiloan' && units >= 3;
+                const isPackItem = (ing) => {
+                    if (!ing || ing.matId === 'gas_lpg') return false;
+                    if (PACK_IDS.includes(ing.matId) || ing.group === 'Kemasan') return true;
+                    const mat = getMaterial(ing.matId);
+                    return !!(mat && mat.category === 'Kemasan & Perlengkapan');
+                };
                 effectiveRecipe.forEach(ing => {
-                    if (skipPack && PACK_IDS.includes(ing.matId)) return;
+                    if (skipPack && isPackItem(ing)) return;
                     addNeed(ing.matId, ing.qty, ing.group || 'Nasi');
                 });
                 addNeed('gas_lpg', 0.25 * scale * units, 'Kemasan'); // anggaran gas SOP: 0,25 tabung/kg beras
@@ -5833,7 +5971,8 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
 
             const needs = calcShoppingNeeds();
             if (Array.isArray(wkShoppingCatalogIssues) && wkShoppingCatalogIssues.length) incomplete.push(...wkShoppingCatalogIssues);
-            const showCol = document.getElementById('showRealPriceCol').checked;
+            const isOpShop = wkIsOperatorNow();
+            const showCol = !isOpShop && document.getElementById('showRealPriceCol').checked;
             const deductStock = document.getElementById('deductFromStock').checked;
             let estTotal = 0;
             const groups = { 'Nasi': [], 'Seasoning': [], 'Protein': [], 'Sambal': [], 'Acar': [], 'Glaze': [], 'Kemasan': [] };
@@ -5867,9 +6006,10 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                     const originParts = originOrder
                         .filter(o => Number(originMap[o]) > 0)
                         .map(o => `${o}: ${fmtQ(originMap[o])} ${mat.unit}`);
+                    const costSuffix = isOpShop ? '' : ` (Est. ${rp(cost)})${showCol ? ' | Riil: Rp......' : ''}`;
                     let line = (deductStock && avail > 0)
-                        ? `[ ] ${mat.name}: Beli ${fmtQ(buyQty)} ${mat.unit} (butuh ${fmtQ(totalQty)} - stok ${fmtQ(avail)}) (Est. ${rp(cost)})${showCol ? ' | Riil: Rp......' : ''}`
-                        : `[ ] ${mat.name}: ${fmtQ(buyQty)} ${mat.unit} (Est. ${rp(cost)})${showCol ? ' | Riil: Rp......' : ''}`;
+                        ? `[ ] ${mat.name}: Beli ${fmtQ(buyQty)} ${mat.unit} (butuh ${fmtQ(totalQty)} - stok ${fmtQ(avail)})${costSuffix}`
+                        : `[ ] ${mat.name}: ${fmtQ(buyQty)} ${mat.unit}${costSuffix}`;
                     if (originParts.length >= 2) {
                         line += `\n    ↳ ${originParts.join(' • ')}`;
                     }
@@ -5880,11 +6020,12 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
             const sections = Object.entries(groups).filter(([, a]) => a.length > 0).map(([c, a]) => `*${c.toUpperCase()}*\n` + a.join('\n')).join('\n\n');
             const hasBatch = state.shoppingBatch.length > 0;
             const heldLines = Array.isArray(wkShoppingCatalogIssues) ? wkShoppingCatalogIssues.slice() : [];
-            const priceOnlyLines = incomplete.filter(x => !heldLines.includes(x));
+            const priceOnlyLines = isOpShop ? [] : incomplete.filter(x => !heldLines.includes(x));
             let waFooter = '';
             if (heldLines.length) waFooter += `\n\nBARIS DITAHAN (TIDAK DIHITUNG / TIDAK DIPOTONG STOK):\n${heldLines.map(x => '- ' + x).join('\n')}`;
             if (priceOnlyLines.length) waFooter += `\n\nPERLU DILENGKAPI (HARGA BELUM DIISI):\n${priceOnlyLines.map(x => '- ' + x).join('\n')}`;
-            document.getElementById('shoppingWAPreview').textContent = (sections ? `*CHECKLIST BELANJA WOLU KITCHEN*\nEstimasi Total Modal: *${rp(estTotal)}*\n────────────────────\n${sections}` : (hasBatch ? 'Semua kebutuhan bahan valid sudah cukup dari stok tersedia!' : 'Tambahkan minimal 1 batch produksi.')) + waFooter;
+            const estHeader = isOpShop ? '' : `\nEstimasi Total Modal: *${rp(estTotal)}*`;
+            document.getElementById('shoppingWAPreview').textContent = (sections ? `*CHECKLIST BELANJA WOLU KITCHEN*${estHeader}\n────────────────────\n${sections}` : (hasBatch ? 'Semua kebutuhan bahan valid sudah cukup dari stok tersedia!' : 'Tambahkan minimal 1 batch produksi.')) + waFooter;
         }
         function copyShoppingWA() { copyText(document.getElementById('shoppingWAPreview').textContent, 'Checklist belanja WA disalin!'); }
         function deductBatchFromStock() {
@@ -5999,10 +6140,11 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                 if (item.variant === 'Biryani') b += kg;
                 if (item.variant === 'Mandhi') m += kg;
                 if (item.rice === 'Basmati') hasBasmati = true; else hasPera = true;
-                if (item.protein.includes('Ayam')) hasAyam = true;
-                if (item.protein.includes('Kambing')) hasKambing = true;
-                if (item.protein.includes('Bakar')) hasBakar = true;
-                if (item.protein.includes('Goreng')) hasGoreng = true;
+                const protStr = String(item.protein || '');
+                if (/ayam/i.test(protStr)) hasAyam = true;
+                if (/kambing/i.test(protStr)) hasKambing = true;
+                if (/bakar/i.test(protStr)) hasBakar = true;
+                if (/goreng/i.test(protStr)) hasGoreng = true;
             });
             document.getElementById('cookKgKebuli').value = k;
             document.getElementById('cookKgBiryani').value = b;
@@ -6240,13 +6382,118 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
             copyText(`*ALUR MASAK DAPUR WOLU KITCHEN*\nTarget Siap: *${ready} WIB*\n────────────────────\n${lines}`, 'Alur masak WA disalin!');
         }
 
-        // TAB 4: BAHAN & STOK
+        // TAB 4: BAHAN & STOK (5 kategori resmi selaras modal Tambah Bahan Baru + accordion)
+        const WK_MATERIAL_CAT_ORDER = [
+            'Beras & Bahan Kering',
+            'Protein',
+            'Bumbu & Rempah',
+            'Sayur & Acar',
+            'Kemasan & Perlengkapan'
+        ];
+        const WK_MATERIAL_LEGACY_CAT_MAP = {
+            'Beras & Pati': 'Beras & Bahan Kering',
+            'Rempah & Bumbu': 'Bumbu & Rempah',
+            'Protein & Lauk': 'Protein',
+            'Lainnya': 'Beras & Bahan Kering'
+        };
+        let materialSearchQuery = '';
+        let _wkMatLastFilterSig = '';
+        let _wkMatExpandedMap = {};
+        function classifyMaterialCategory(m) {
+            if (!m || typeof m !== 'object') return 'Beras & Bahan Kering';
+            const catRaw = String(m.category || '').trim();
+            const cat = catRaw.toLowerCase();
+            const name = String(m.name || '').trim().toLowerCase();
+
+            // 1. Cek field kategori resmi & kompatibilitas label lama di localStorage
+            if (WK_MATERIAL_CAT_ORDER.includes(catRaw)) return catRaw;
+            if (WK_MATERIAL_LEGACY_CAT_MAP[catRaw]) return WK_MATERIAL_LEGACY_CAT_MAP[catRaw];
+            if (cat) {
+                if (/kemasan|perlengkapan|pack/.test(cat)) return 'Kemasan & Perlengkapan';
+                if (/sayur|acar/.test(cat)) return 'Sayur & Acar';
+                if (/protein|lauk/.test(cat)) return 'Protein';
+                if (/bumbu|rempah/.test(cat)) return 'Bumbu & Rempah';
+                if (/beras|kering|pati/.test(cat)) return 'Beras & Bahan Kering';
+            }
+
+            // 2. Pencocokan nama bahan bila field kategori kosong/tidak dikenali
+            if (/tampah|kardus|cup|stiker|lunchbox|sendok|foil|wrap|gas\s*lpg|plastik|box/.test(name)) return 'Kemasan & Perlengkapan';
+            if (/ayam|kambing|sapi|ikan|daging|telur|udang|lauk/.test(name)) return 'Protein';
+            if (/acar|timun|cabe|cabai|rawit|tomat|bengkoang|nanas|jeruk\s*nipis|sayur|daun\s*bawang|wortel/.test(name)) return 'Sayur & Acar';
+            if (/rempah|bumbu|samin|sereh|serai|kari|salam|loomi|lemon\s*hitam|saffron|arang\s*fahm|cuka|bawang|bombay|birista|jahe|kunyit|kapulaga|kayu\s*manis|cengkeh|bunga\s*lawang|lada/.test(name)) return 'Bumbu & Rempah';
+            if (/beras|basmati|pera|pati|tepung|maizena|tapioka|sagu|ketan|kismis|susu|dancow|minyak|air\s*kaldu|pewarna|garam|totole|kaldu\s*jamur|gula|kecap|madu|margarin/.test(name)) return 'Beras & Bahan Kering';
+            return 'Beras & Bahan Kering';
+        }
+        function toggleMaterialGroup(catName) {
+            const activeCatRaw = state.materialCat || 'Semua';
+            const activeCat = WK_MATERIAL_LEGACY_CAT_MAP[activeCatRaw] || activeCatRaw;
+            const isAutoExpand = activeCat !== 'Semua' || !!materialSearchQuery || !!globalSearchQuery;
+            const current = Object.prototype.hasOwnProperty.call(_wkMatExpandedMap, catName)
+                ? !!_wkMatExpandedMap[catName]
+                : isAutoExpand;
+            _wkMatExpandedMap[catName] = !current;
+            renderMaterials();
+        }
+        function handleMaterialSearch(val) {
+            materialSearchQuery = String(val || '').trim().toLowerCase();
+            const clearBtn = document.getElementById('materialSearchClearBtn');
+            if (clearBtn) clearBtn.classList.toggle('hidden', !materialSearchQuery);
+            renderMaterials();
+        }
+        function clearMaterialSearch() {
+            materialSearchQuery = '';
+            const inp = document.getElementById('materialSearchInput');
+            if (inp) inp.value = '';
+            const clearBtn = document.getElementById('materialSearchClearBtn');
+            if (clearBtn) clearBtn.classList.add('hidden');
+            renderMaterials();
+        }
         function renderMaterials() {
+            const isOpMat = wkIsOperatorNow();
             const catalogTitle = document.getElementById('materialsCatalogTitle');
-            if (catalogTitle) catalogTitle.textContent = `Katalog Harga & Stok Bahan (${state.materials.length} Item)`;
-            const cats = ['Semua', 'Perlu Restock', 'Beras & Bahan Kering', 'Protein', 'Bumbu & Rempah', 'Sayur & Acar', 'Kemasan & Perlengkapan'];
-            document.getElementById('materialCategoryFilters').innerHTML = cats.map(c => `<button type="button" onclick="setMaterialCat(decodeURIComponent('${encodeURIComponent(String(c))}'))" class="btn btn-sm ${state.materialCat === c ? 'btn-primary' : 'btn-soft'}">${escHtml(c)}</button>`).join('');
-            if (state.lastOpname) document.getElementById('lastOpnameLabel').textContent = 'Stok terakhir diperbarui: ' + state.lastOpname;
+            if (catalogTitle) catalogTitle.textContent = isOpMat ? `Katalog Stok Bahan (${state.materials.length} Item)` : `Katalog Harga & Stok Bahan (${state.materials.length} Item)`;
+
+            const activeCatRaw = state.materialCat || 'Semua';
+            const activeCat = WK_MATERIAL_LEGACY_CAT_MAP[activeCatRaw] || activeCatRaw;
+            const localInputEl = document.getElementById('materialSearchInput');
+            if (localInputEl && localInputEl.value.trim().toLowerCase() !== materialSearchQuery) {
+                materialSearchQuery = localInputEl.value.trim().toLowerCase();
+            }
+            const clearBtn = document.getElementById('materialSearchClearBtn');
+            if (clearBtn) clearBtn.classList.toggle('hidden', !materialSearchQuery);
+
+            const filterSig = activeCat + '||' + materialSearchQuery + '||' + (globalSearchQuery || '');
+            const isAutoExpand = activeCat !== 'Semua' || !!materialSearchQuery || !!globalSearchQuery;
+            if (filterSig !== _wkMatLastFilterSig) {
+                _wkMatLastFilterSig = filterSig;
+                _wkMatExpandedMap = {};
+            }
+
+            const matchesSearch = (m, resolvedCat) => {
+                const hay = (String(m.name || '') + ' ' + resolvedCat + ' ' + String(m.category || '') + ' ' + String(m.unit || '')).toLowerCase();
+                if (globalSearchQuery && !hay.includes(globalSearchQuery)) return false;
+                if (materialSearchQuery && !hay.includes(materialSearchQuery)) return false;
+                return true;
+            };
+
+            const annotated = state.materials.map(m => ({ m, cat: classifyMaterialCategory(m) }));
+            const searched = annotated.filter(x => matchesSearch(x.m, x.cat));
+            const counts = { 'Semua': searched.length, 'Perlu Restock': 0 };
+            WK_MATERIAL_CAT_ORDER.forEach(c => { counts[c] = 0; });
+            searched.forEach(({ m, cat }) => {
+                counts[cat] = (counts[cat] || 0) + 1;
+                if ((Number(m.stock) || 0) <= (Number(m.minStock) || 0)) counts['Perlu Restock']++;
+            });
+
+            const cats = ['Semua', ...WK_MATERIAL_CAT_ORDER, 'Perlu Restock'];
+            document.getElementById('materialCategoryFilters').innerHTML = cats.map(c =>
+                `<button type="button" onclick="setMaterialCat(decodeURIComponent('${encodeURIComponent(String(c))}'))" class="btn btn-sm ${activeCat === c ? 'btn-primary' : 'btn-soft'}">${escHtml(c)} <span style="opacity:.78;font-size:11px;">(${counts[c] || 0})</span></button>`
+            ).join('');
+
+            const opnameEl = document.getElementById('lastOpnameLabel');
+            if (opnameEl) opnameEl.textContent = state.lastOpname
+                ? ('Stok terakhir diperbarui: ' + state.lastOpname)
+                : (isOpMat ? 'Pantau dan perbarui jumlah stok bahan harian.' : 'Edit bahan untuk memperbarui harga beli, ukuran kemasan, satuan, dan stok.');
 
             let restockCount = 0, totalVal = 0;
             state.materials.forEach(m => {
@@ -6258,18 +6505,36 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
             document.getElementById('matRestockCount').textContent = restockCount;
             document.getElementById('matTotalValue').textContent = rp(totalVal);
 
-            const filtered = state.materials.filter(m => {
-                if (globalSearchQuery && !m.name.toLowerCase().includes(globalSearchQuery)) return false;
-                if (state.materialCat === 'Perlu Restock') return (Number(m.stock) || 0) <= (Number(m.minStock) || 0);
-                if (state.materialCat !== 'Semua') return m.category === state.materialCat;
+            const filtered = searched.filter(({ m, cat }) => {
+                if (activeCat === 'Perlu Restock') return (Number(m.stock) || 0) <= (Number(m.minStock) || 0);
+                if (activeCat !== 'Semua') return cat === activeCat;
                 return true;
             });
-            document.getElementById('materialsList').innerHTML = filtered.map(m => {
+
+            const countLabel = document.getElementById('materialFilteredCount');
+            if (countLabel) {
+                countLabel.textContent = `Menampilkan ${filtered.length} dari ${state.materials.length} bahan`;
+            }
+
+            const listEl = document.getElementById('materialsList');
+            if (!filtered.length) {
+                listEl.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📦</div><h3 class="title-md">Tidak ada bahan yang cocok</h3><p class="muted">Ubah kata kunci pencarian atau pilih kategori lain.</p></div>`;
+                return;
+            }
+
+            const grouped = new Map();
+            WK_MATERIAL_CAT_ORDER.forEach(c => grouped.set(c, []));
+            filtered.forEach(item => {
+                if (!grouped.has(item.cat)) grouped.set(item.cat, []);
+                grouped.get(item.cat).push(item.m);
+            });
+
+            const renderMatCard = (m, catLabel) => {
                 const stk = Number(m.stock) || 0, min = Number(m.minStock) || 0, needRestock = stk <= min;
                 return `<div class="card row-between wk-material-card" style="padding:12px 14px; gap:10px;">
                     <div style="flex:1; min-width:0;">
-                        <div class="row-gap" style="flex-wrap:wrap;"><b style="font-size:13.5px;">${escHtml(m.name)}</b><span class="badge ${needRestock ? 'badge-red' : 'badge-green'}">${needRestock ? 'PERLU RESTOCK' : 'AMAN'}</span></div>
-                        <div class="muted">Beli: ${Number(m.buyPrice)>0 ? rp(m.buyPrice) : 'Harga belum diisi'} / ${Number(m.packQty)>0 ? m.packQty : 'Isi belum diisi'} ${escHtml(m.unit||'satuan dasar')} (${escHtml(m.packUnit||'kemasan')})</div><div class="muted" style="font-size:11px;">Biaya per ${escHtml(m.unit||'unit')}: ${Number(m.buyPrice)>0 && Number(m.packQty)>0 ? rp(unitCost(m)) : 'Belum dapat dihitung'}</div>${m.purchaseReference ? `<div class="muted" style="font-size:11px; color:#8a6414;">Referensi beli: ${escHtml(m.purchaseReference)}</div>` : ''}
+                        <div class="row-gap" style="flex-wrap:wrap; gap:6px;"><b style="font-size:13.5px;">${escHtml(m.name)}</b><span class="badge badge-gray">${escHtml(catLabel)}</span><span class="badge ${needRestock ? 'badge-red' : 'badge-green'}">${needRestock ? 'PERLU RESTOCK' : 'AMAN'}</span></div>
+                        <div class="muted wk-finance-only">Beli: ${Number(m.buyPrice)>0 ? rp(m.buyPrice) : 'Harga belum diisi'} / ${Number(m.packQty)>0 ? m.packQty : 'Isi belum diisi'} ${escHtml(m.unit||'satuan dasar')} (${escHtml(m.packUnit||'kemasan')})</div><div class="muted wk-finance-only" style="font-size:11px;">Biaya per ${escHtml(m.unit||'unit')}: ${Number(m.buyPrice)>0 && Number(m.packQty)>0 ? rp(unitCost(m)) : 'Belum dapat dihitung'}</div>${m.purchaseReference ? `<div class="muted wk-finance-only" style="font-size:11px; color:#8a6414;">Referensi beli: ${escHtml(m.purchaseReference)}</div>` : ''}
                         <div class="row-gap" style="margin-top:7px; align-items:center;">
                             <label class="muted" for="stock-${escHtml(m.id)}" style="font-size:12px;">Stok:</label>
                             <input id="stock-${escHtml(m.id)}" class="wk-stock-input" type="number" min="0" step="${(m.unit === 'gr' || m.unit === 'ml') ? '0.1' : '1'}" value="${stk}" inputmode="decimal" aria-label="Stok ${escHtml(m.name)}" onchange="saveMaterialStock('${escHtml(m.id)}', this.value)" onkeydown="if(event.key==='Enter'){this.blur();}">
@@ -6281,7 +6546,27 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                         <button type="button" onclick="deleteMaterial(decodeURIComponent('${encodeURIComponent(String(m.id))}'))" class="btn btn-danger btn-sm">Hapus</button>
                     </div>
                 </div>`;
-            }).join('');
+            };
+
+            listEl.innerHTML = Array.from(grouped.entries())
+                .filter(([, items]) => items.length > 0)
+                .map(([catName, items]) => {
+                    const expanded = Object.prototype.hasOwnProperty.call(_wkMatExpandedMap, catName)
+                        ? !!_wkMatExpandedMap[catName]
+                        : isAutoExpand;
+                    return `
+                    <div class="wk-mat-group space-y-2">
+                        <button type="button" class="wk-mat-group-head" aria-expanded="${expanded ? 'true' : 'false'}" onclick="toggleMaterialGroup(decodeURIComponent('${encodeURIComponent(String(catName))}'))">
+                            <span class="row-gap" style="gap:8px; align-items:center;">
+                                <span class="wk-mat-group-arrow" aria-hidden="true">▸</span>
+                                <b>${escHtml(catName)}</b>
+                            </span>
+                            <span class="badge badge-gray">${items.length} item</span>
+                        </button>
+                        <div class="grid-inventory${expanded ? '' : ' hidden'}">${items.map(m => renderMatCard(m, catName)).join('')}</div>
+                    </div>
+                `;
+                }).join('');
         }
         let activeStocktakeSnapshot = null;
         function openStocktakeModal() {
@@ -6739,8 +7024,14 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
             const mapped=r.ingredients.map(x=>({matId:x.matId,qty:x.qty*targetKg,unit:x.unit,sourceName:x.sourceName,group:x.group||'Nasi'}));
             // Jangan hidupkan kembali bahan komponen dari menu legacy: semua bahan makanan harus berasal dari Master Resep.
             // Hanya kemasan yang dipertahankan dari data menu lama.
-            const preserveIds=new Set(['tampah','kardus','cup_acar','cup_sambal','stiker_segel','stiker_bulat','lunchbox','sendok','tampah_285','kardus_30']);
-            (menu.ingredients||[]).filter(x=>preserveIds.has(x.matId) && !mapped.some(y=>y.matId===x.matId)).forEach(x=>mapped.push({...x,qty:(Number(x.qty)||0)/oldKg*targetKg}));
+            const preserveIds=new Set(['tampah','kardus','cup_acar','cup_sambal','stiker_segel','stiker_bulat','lunchbox','sendok','tampah_285','kardus_30','alu_foil','wrapping']);
+            const isPreservePkg = (matId) => {
+                if (!matId || matId === 'gas_lpg') return false;
+                if (preserveIds.has(matId)) return true;
+                const mat = getMaterial(matId);
+                return !!(mat && mat.category === 'Kemasan & Perlengkapan');
+            };
+            (menu.ingredients||[]).filter(x=>isPreservePkg(x.matId) && !mapped.some(y=>y.matId===x.matId)).forEach(x=>mapped.push({...x,qty:(Number(x.qty)||0)/oldKg*targetKg}));
             return {ingredients:mapped,complete:r.ok,warnings:r.warnings};
         }
         function wkMarkRecipeIncomplete(menu, warnings){
@@ -7614,7 +7905,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
                 return { from: '0000-01-01', to: '9999-12-31' };
             },
             matchMenuForOrderItem(it, menus) {
-                const baseProt = (it.protein || '').includes('Kambing') ? 'Kambing' : ((it.protein || '').includes('Ayam') ? 'Ayam' : 'Polos');
+                const baseProt = /kambing/i.test(it.protein || '') ? 'Kambing' : (/ayam/i.test(it.protein || '') ? 'Ayam' : 'Polos');
                 const targetId = `${(it.format || 'Kiloan').toLowerCase()}_${it.variant}_${baseProt}_${it.rice}`;
                 return menus.find(m => m.id === targetId) || null;
             },
@@ -8284,14 +8575,15 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
 
 
 <script>
-// WOLU KITCHEN — HPP Packaging Editor Module (R16.19 • 1 Box & 1 Nampan)
-// Dropdown disederhanakan hanya ke satuan terkecil: 1 Box & 1 Nampan.
+// WOLU KITCHEN — HPP Packaging Editor Module (1 Box, 1 Nampan & 1 Kiloan)
+// Dropdown satuan terkecil: 1 Box, 1 Nampan & 1 Kiloan.
 // Menyimpan akan memperbarui komponen packaging pada seluruh menu kategori tersebut secara atomik.
 (function(){
   const PKG_BASE_IDS = new Set(['tampah','kardus','cup_acar','cup_sambal','stiker_segel','stiker_bulat','lunchbox','sendok','tampah_285','kardus_30','alu_foil','wrapping']);
   const FORMAT_OPTIONS = [
     { key: 'Box', label: '1 Box' },
-    { key: 'Nampan', label: '1 Nampan' }
+    { key: 'Nampan', label: '1 Nampan' },
+    { key: 'Kiloan', label: '1 Kiloan' }
   ];
   let _pkgSelectedFormat = 'Box';
   let _pkgDraftRows = [];
@@ -8427,7 +8719,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
       if (sel) sel.value = _pkgSelectedFormat;
       return;
     }
-    _pkgSelectedFormat = fmt === 'Nampan' ? 'Nampan' : 'Box';
+    _pkgSelectedFormat = FORMAT_OPTIONS.some(o => o.key === fmt) ? fmt : 'Box';
     loadDraftFromFormat(_pkgSelectedFormat);
     renderPkgEditor();
   };
@@ -8588,8 +8880,9 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
  function applyRole(u){
   document.body.classList.add('wk-authenticated');
   document.body.dataset.wkRole=u.role;
+  document.body.classList.toggle('wk-operator-mode', u.role==='operator');
   document.querySelectorAll('.wk-admin-only').forEach(x=>x.style.display=u.role==='admin'?'':'none');
-  const operatorTabs=['dashboard','orders','shopping','cooking','materials'];
+  const operatorTabs=['orders','shopping','cooking','materials'];
   document.querySelectorAll('.nav-item[data-tab],.bnav-btn[data-tab]').forEach(b=>{
     const allowed=u.role==='admin'||operatorTabs.includes(b.dataset.tab);
     b.style.display=allowed?'':'none';
@@ -8601,7 +8894,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
   const menuRole=document.getElementById('wkAccountRole');if(menuRole)menuRole.textContent=roleLabel;
   const menuUser=document.getElementById('wkAccountUsername');if(menuUser)menuUser.textContent='Login: '+u.username;
   const chip=document.getElementById('appVersionChip');if(chip)chip.title='Login sebagai '+roleLabel+' ('+u.username+')';
-  if(typeof switchTab==='function'&&u.role==='operator')switchTab('dashboard');
+  if(typeof switchTab==='function'&&u.role==='operator')switchTab('orders');
  }
  window.toggleWkLoginPassword=function(){
   const input=document.getElementById('wkLoginPass');if(!input)return;
@@ -8656,15 +8949,15 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
   if (error) return alert(error.message || "Gagal buat akun.");
   alert("Akun berhasil dibuat.");
   e.target.reset();
-  if (typeof renderSupaUserList === "function") await renderSupaUserList();
+  if (typeof window.renderSupaUserList === "function") await window.renderSupaUserList();
 };
  window.wkChangeRole=function(i,role){const a=users();if(!a[i]||!['admin','operator'].includes(role))return;a[i].role=role;saveUsers(a);renderUsers();};
  window.wkChangePassword=function(i){const a=users();if(!a[i])return;const p=prompt('Masukkan password baru (minimal 4 karakter):');if(p===null)return;if(p.length<4)return alert('Password minimal 4 karakter.');a[i].password=p;saveUsers(a);alert('Password berhasil diubah.');};
  window.wkDeleteUser=function(i){const a=users();if(!a[i]||a[i].protected)return alert('Akun bawaan tidak dapat dihapus.');if(a[i].username===current()?.username)return alert('Tidak dapat menghapus akun yang sedang digunakan.');if(!confirm('Hapus pengguna '+a[i].username+'?'))return;a.splice(i,1);saveUsers(a);renderUsers();};
  // enforce role even if a tab is invoked manually from console/UI
- const allowed=['dashboard','orders','shopping','cooking','materials'];
+ const allowed=['orders','shopping','cooking','materials'];
  const original=window.switchTab;
- if(typeof original==='function')window.switchTab=function(tab){const u=current();if(u&&u.role==='operator'&&!allowed.includes(tab)){alert('Menu ini hanya tersedia untuk Admin.');return false;}return original.apply(this,arguments);};
+ if(typeof original==='function')window.switchTab=function(tab){const u=current();if(u&&u.role==='operator'&&!allowed.includes(tab)){if(typeof showToast==='function')showToast('Menu ini hanya tersedia untuk Admin.');return false;}return original.apply(this,arguments);};
  document.addEventListener('DOMContentLoaded',function(){const u=current();if(u){const live=users().find(x=>x.username===u.username);if(live)applyRole(live);else sessionStorage.removeItem(SESSION_KEY);}});
  // Ensure initial state is logged out on every fresh app session.
  if(!current())document.body.classList.remove('wk-authenticated');
@@ -8739,6 +9032,8 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
       statusBadge.className = "badge badge-green desktop-only";
     }
 
+    document.body.classList.toggle("wk-operator-mode", !isAdminLevel);
+    document.body.dataset.wkRole = isAdminLevel ? "admin" : "operator";
     document.querySelectorAll(".wk-admin-only").forEach(el => {
       el.style.display = isAdminLevel ? "" : "none";
     });
@@ -8759,6 +9054,12 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
     } catch (_) {}
 
     document.body.classList.add("wk-authenticated");
+    if (typeof window.wkApplyOperatorUI === "function") {
+      window.wkApplyOperatorUI();
+    }
+    if (!isAdminLevel && typeof window.switchTab === "function") {
+      window.switchTab("orders");
+    }
     if (errEl) errEl.textContent = "";
     return activeUser;
   }
@@ -8797,6 +9098,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
     html += `</tbody></table>`;
     listEl.innerHTML = html;
   }
+  window.renderSupaUserList = renderSupaUserList;
 
   window.openWkUserManager = async function() {
   const modal = document.getElementById("wkUserModal");
@@ -8809,7 +9111,7 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
     role = prof?.role || "";
   }
   document.getElementById("wkAddUserForm")?.classList.toggle("hidden", role !== "admin_utama");
-  if (typeof renderSupaUserList === "function") await renderSupaUserList();
+  if (typeof window.renderSupaUserList === "function") await window.renderSupaUserList();
 };
 
   window.wkSupaChangeRole = async function(userId, newRole) {
@@ -8870,7 +9172,8 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
     window.wkCurrentSupaUser = null;
     localStorage.removeItem("wk_session_v1");
     sessionStorage.removeItem("wk_session_v1");
-    document.body.classList.remove("wk-authenticated");
+    document.body.classList.remove("wk-authenticated", "wk-operator-mode");
+    delete document.body.dataset.wkRole;
   };
 
   client.auth.getSession().then(({ data }) => {
@@ -8978,18 +9281,90 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
       return;
     }
     const ok = confirm(
-      "Reset SEMUA data kecuali Data Bahan?\n\nOrder, Belanja, Buku Kas/Pengeluaran Riil, dan riwayat akan dikosongkan. Stok & master bahan dipertahankan."
+      "Reset SEMUA data kecuali Data Bahan?\n\nOrder (lokal & server Supabase public.orders), Belanja, Buku Kas/Pengeluaran Riil, dan riwayat akan dikosongkan. Stok & master bahan dipertahankan."
     );
     if (!ok) return;
 
+    // 1. Jeda sinkronisasi WK-SYNC selama proses reset berlangsung
+    window.__wkOrdersSyncPaused = true;
+    if (window.wkOrdersSync && typeof window.wkOrdersSync.pause === "function") {
+      window.wkOrdersSync.pause();
+    }
+
+    // 2. Hapus seluruh baris pada public.orders lewat window.wkSupa
+    const sb = window.wkSupa || null;
+    if (!sb || !sb.auth || typeof sb.from !== "function") {
+      window.__wkOrdersSyncPaused = false;
+      if (window.wkOrdersSync && typeof window.wkOrdersSync.resume === "function") {
+        window.wkOrdersSync.resume();
+      }
+      alert("Reset dibatalkan: koneksi Supabase (window.wkSupa) belum siap untuk menghapus public.orders.");
+      return;
+    }
+
+    try {
+      const { data: sessionData } = await sb.auth.getSession();
+      if (!sessionData || !sessionData.session) {
+        throw new Error("Sesi login Supabase tidak aktif.");
+      }
+
+      const { data: existingRows, error: selectErr } = await sb
+        .from("orders")
+        .select("id");
+      if (selectErr) {
+        throw new Error("Gagal memeriksa public.orders: " + selectErr.message);
+      }
+
+      const existingCount = Array.isArray(existingRows) ? existingRows.length : 0;
+      if (existingCount > 0) {
+        const { data: deletedRows, error: deleteErr } = await sb
+          .from("orders")
+          .delete()
+          .not("id", "is", null)
+          .select("id");
+        if (deleteErr) {
+          throw new Error("Gagal menghapus public.orders: " + deleteErr.message);
+        }
+        const deletedCount = Array.isArray(deletedRows) ? deletedRows.length : 0;
+        if (deletedCount < existingCount) {
+          throw new Error(
+            `Penghapusan server tidak lengkap (${deletedCount}/${existingCount} baris terhapus). Cek policy RLS DELETE pada public.orders di Supabase.`
+          );
+        }
+      }
+      console.log("[WK-SYNC] public.orders dikosongkan:", existingCount, "baris.");
+    } catch (err) {
+      console.error("[WK-SYNC] Reset public.orders gagal:", err);
+      window.__wkOrdersSyncPaused = false;
+      if (window.wkOrdersSync && typeof window.wkOrdersSync.resume === "function") {
+        window.wkOrdersSync.resume();
+      }
+      alert("Reset dibatalkan karena gagal menghapus data di server:\n" + (err?.message || err));
+      return;
+    }
+
+    // 3. Bersihkan storage lokal & state in-memory (data bahan tetap dipertahankan)
     resetStorageKeepingMaterials();
     wipeGlobalsKeepMaterials();
+    try {
+      if (typeof state === "object" && state) {
+        state.orders = [];
+        state.cashflow = [];
+        state.shoppingBatch = [];
+        state.cookingChecks = {};
+      }
+    } catch (_) {}
     syncSessionKeys();
 
-    // Cegah re-hydrate otomatis dari memori saat reload jika ada hook penyimpanan
+    // 4. Reset hash sinkronisasi terakhir agar tidak dianggap sudah tersinkron dengan data lama
+    if (window.wkOrdersSync && typeof window.wkOrdersSync.resetHash === "function") {
+      window.wkOrdersSync.resetHash();
+    }
+
+    // 5. Cegah re-hydrate otomatis dari memori saat reload, lalu reload
     window.onbeforeunload = null;
     if (typeof window.showToast === "function") {
-      window.showToast("Data direset (data bahan dipertahankan).");
+      window.showToast("Data lokal & public.orders direset (data bahan dipertahankan).");
     }
     setTimeout(() => location.reload(), 300);
   }
@@ -9572,7 +9947,9 @@ html[data-wolu-theme="dark"] .wk-auth-card input{background:transparent!importan
 </script>
 <script>
 (function wkHideOperatorRestrictedUI() {
-  const OPERATOR_ALLOWED_TABS = new Set(['dashboard', 'orders', 'shopping', 'cooking', 'materials']);
+  const OPERATOR_ALLOWED_TABS = new Set(['orders', 'shopping', 'cooking', 'materials']);
+  let lastOpMode = null;
+  let isApplyingOpUi = false;
 
   function isOperatorSession() {
     const supaRole = window.wkCurrentSupaUser && window.wkCurrentSupaUser.role;
@@ -9629,47 +10006,127 @@ function getKiloanTierInfo(menuId, qtyKg) {
   };
 }
   function applyOperatorHiddenUI() {
-    const op = isOperatorSession();
+    if (isApplyingOpUi) return;
+    isApplyingOpUi = true;
+    try {
+      const op = isOperatorSession();
+      document.body.classList.toggle('wk-operator-mode', op);
 
-    document.querySelectorAll('.nav-item[data-tab], .bnav-btn[data-tab], [data-mobile-tab]').forEach(el => {
-      const tab = el.dataset.tab || el.getAttribute('data-mobile-tab');
-      if (!tab) return;
-      el.classList.toggle('hidden', op && !OPERATOR_ALLOWED_TABS.has(tab));
-    });
+      document.querySelectorAll('.nav-item[data-tab], .bnav-btn[data-tab], [data-mobile-tab]').forEach(el => {
+        const tab = el.dataset.tab || el.getAttribute('data-mobile-tab');
+        if (!tab) return;
+        const isOpOnlyBnav = el.classList.contains('wk-operator-bnav');
+        if (isOpOnlyBnav) {
+          el.classList.toggle('hidden', !op);
+          el.style.display = op ? '' : 'none';
+          return;
+        }
+        const hide = op && !OPERATOR_ALLOWED_TABS.has(tab);
+        el.classList.toggle('hidden', hide);
+        if (hide) el.style.display = 'none';
+        else if (!el.classList.contains('wk-admin-only')) el.style.display = '';
+      });
 
-    document.querySelectorAll('.sidebar-foot button, .drawer-panel button').forEach(btn => {
-      const txt = (btn.textContent || '').trim();
-      if (/backup\s*&\s*data|backup\s*&\s*reset/i.test(txt)) {
-        btn.classList.toggle('hidden', op);
+      document.querySelectorAll('.sidebar-foot button, .drawer-panel button, #wkAccountMenu button, #tab-cooking button').forEach(btn => {
+        const txt = (btn.textContent || '').trim();
+        const oc = btn.getAttribute('onclick') || '';
+        const restricted =
+          /backup\s*&\s*data|backup\s*&\s*reset|reset\s*history|kelola\s*pengguna|kelola\s*sop|pulihkan\s*tahap\s*sop|edit\s*tahap|hapus\s*tahap/i.test(txt) ||
+          /openBackupModal|openWkUserManager|resetApplicationHistory|askResetDefault|openSopEditor|resetCoreSopView|editCoreSopStep|deleteCoreSopStep/i.test(oc);
+        if (restricted) {
+          btn.classList.toggle('hidden', op);
+        }
+      });
+
+      const buckets = document.getElementById('histFiveBucketsBox');
+      if (buckets) buckets.classList.toggle('hidden', op);
+
+      const histRevCard = document.getElementById('histRevenue')?.closest('.subbox, .card, .stat-card');
+      if (histRevCard) histRevCard.classList.toggle('hidden', op);
+
+      const copyEvalBtn = document.querySelector('#historyOrderControls button[onclick*="copyHistoryEvalWA"]');
+      if (copyEvalBtn) copyEvalBtn.classList.toggle('hidden', op);
+
+      // Pastikan operator tidak pernah berada di tab terlarang (termasuk Dashboard saat startup/reload)
+      if (op) {
+        const activePanel = document.querySelector('.tab-panel:not(.hidden)');
+        const activeId = activePanel ? activePanel.id.replace(/^tab-/, '') : (typeof state === 'object' && state ? state.activeTab : '');
+        if (!activeId || !OPERATOR_ALLOWED_TABS.has(activeId)) {
+          if (typeof origSwitchTabRef === 'function') {
+            origSwitchTabRef.call(window, 'orders');
+          } else if (typeof renderTabDomOnly === 'function') {
+            renderTabDomOnly('orders');
+          }
+        }
       }
-    });
 
-    const buckets = document.getElementById('histFiveBucketsBox');
-    if (buckets) buckets.classList.toggle('hidden', op);
-
-    const histRevCard = document.getElementById('histRevenue')?.closest('.subbox, .card, .stat-card');
-    if (histRevCard) histRevCard.classList.toggle('hidden', op);
-
-    const copyEvalBtn = document.querySelector('#historyOrderControls button[onclick*="copyHistoryEvalWA"]');
-    if (copyEvalBtn) copyEvalBtn.classList.toggle('hidden', op);
+      // Sinkronkan ulang tampilan yang memuat angka rupiah/badge saat mode role berubah
+      if (lastOpMode !== op) {
+        lastOpMode = op;
+        try { if (typeof updateBadges === 'function') updateBadges(); } catch (_) {}
+        try { if (typeof renderShopping === 'function') renderShopping(); } catch (_) {}
+        try { if (typeof renderMaterials === 'function') renderMaterials(); } catch (_) {}
+      }
+    } finally {
+      isApplyingOpUi = false;
+    }
   }
 
-  if (typeof window.switchTab === 'function' && !window.__wkOpSwitchPatched) {
-    const origSwitchTab = window.switchTab;
+  const origSwitchTabRef = typeof window.switchTab === 'function' ? window.switchTab : null;
+  if (origSwitchTabRef && !window.__wkOpSwitchPatched) {
     window.__wkOpSwitchPatched = true;
     window.switchTab = function(tab, ...rest) {
-      if (isOperatorSession() && !OPERATOR_ALLOWED_TABS.has(tab)) {
+      const normalized = tab === 'recipes' ? 'masterdata' : tab;
+      if (isOperatorSession() && !OPERATOR_ALLOWED_TABS.has(normalized)) {
+        // Jika saat ini masih di tab terlarang (mis. startup default Dashboard), arahkan ke Order
+        const activePanel = document.querySelector('.tab-panel:not(.hidden)');
+        const currentTab = activePanel ? activePanel.id.replace(/^tab-/, '') : '';
+        if (!OPERATOR_ALLOWED_TABS.has(currentTab)) {
+          const fallbackRes = origSwitchTabRef.call(this, 'orders');
+          applyOperatorHiddenUI();
+          return fallbackRes;
+        }
         applyOperatorHiddenUI();
         if (typeof window.showToast === 'function') {
           window.showToast('Menu ini khusus Admin.');
         }
         return false;
       }
-      const res = origSwitchTab.call(this, tab, ...rest);
+      const res = origSwitchTabRef.call(this, tab, ...rest);
       applyOperatorHiddenUI();
       return res;
     };
   }
+
+  // Blokir akses fungsi admin/editor SOP/editor harga/backup/kelola pengguna untuk operator
+  [
+    ['openBackupModal', 'Menu Backup & Data khusus Admin.'],
+    ['openWkUserManager', 'Menu Kelola Pengguna khusus Admin.'],
+    ['openSopEditor', 'Editor SOP khusus Admin.'],
+    ['editCoreSopStep', 'Editor SOP khusus Admin.'],
+    ['deleteCoreSopStep', 'Editor SOP khusus Admin.'],
+    ['resetCoreSopView', 'Pemulihan SOP khusus Admin.'],
+    ['resetApplicationHistory', 'Reset History khusus Admin.'],
+    ['askResetDefault', 'Reset Data khusus Admin.'],
+    ['openMaterialModal', 'Editor harga/bahan khusus Admin.'],
+    ['deleteMaterial', 'Hapus bahan khusus Admin.'],
+    ['openInvoicePreview', 'Invoice & nominal khusus Admin.'],
+    ['cycleOrderStatus', 'Status pembayaran khusus Admin.'],
+    ['copyHistoryEvalWA', 'Evaluasi omzet khusus Admin.']
+  ].forEach(([fnName, denyMsg]) => {
+    const origFn = window[fnName];
+    const flag = '__wkOpGuard_' + fnName;
+    if (typeof origFn === 'function' && !window[flag]) {
+      window[flag] = true;
+      window[fnName] = function(...args) {
+        if (isOperatorSession()) {
+          if (typeof window.showToast === 'function') window.showToast(denyMsg);
+          return false;
+        }
+        return origFn.apply(this, args);
+      };
+    }
+  });
 
   if (typeof window.renderOrders === 'function' && !window.__wkOpOrdersPatched) {
     const origRenderOrders = window.renderOrders;
@@ -9681,6 +10138,7 @@ function getKiloanTierInfo(menuId, qtyKg) {
     };
   }
 
+  window.wkApplyOperatorUI = applyOperatorHiddenUI;
   const obs = new MutationObserver(() => applyOperatorHiddenUI());
   obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'data-wk-role'] });
   document.addEventListener('DOMContentLoaded', applyOperatorHiddenUI);
@@ -9694,8 +10152,35 @@ function getKiloanTierInfo(menuId, qtyKg) {
 (function initWoluOrdersSyncBridge() {
   const STORAGE_KEY = "wolu_kitchen_unified_v3";
   let isApplyingRemote = false;
+  let isPulling = false;
   let syncTimer = null;
   let lastSyncedHash = "";
+
+  function isSyncPaused() {
+    return window.__wkOrdersSyncPaused === true;
+  }
+
+  window.wkOrdersSync = {
+    pause() {
+      window.__wkOrdersSyncPaused = true;
+      clearTimeout(syncTimer);
+      syncTimer = null;
+    },
+    resume() {
+      window.__wkOrdersSyncPaused = false;
+    },
+    isPaused() {
+      return isSyncPaused();
+    },
+    resetHash() {
+      lastSyncedHash = "";
+      clearTimeout(syncTimer);
+      syncTimer = null;
+    },
+    pullNow() {
+      return pullOrdersFromSupabase();
+    }
+  };
 
   function getSupa() {
     return window.wkSupa || null;
@@ -9763,57 +10248,78 @@ function getKiloanTierInfo(menuId, qtyKg) {
   }
 
   async function pullOrdersFromSupabase() {
+    if (isSyncPaused() || isPulling) return;
     const sb = getSupa();
     if (!sb) return;
-    const { data: sessionData } = await sb.auth.getSession();
-    if (!sessionData || !sessionData.session) return;
-
-    const { data: rows, error } = await sb
-      .from("orders")
-      .select("*")
-      .order("created_at", { ascending: false });
-
-    if (error) {
-      console.error("[WK-SYNC] Gagal menarik orders dari Supabase:", error.message);
-      return;
-    }
-
-    if (!Array.isArray(rows)) return;
-    const remoteOrders = rows.map(mapDbRowToLocalOrder);
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return;
-
+    isPulling = true;
     try {
-      const parsed = JSON.parse(raw);
-      const localOrders = Array.isArray(parsed.orders) ? parsed.orders : [];
+      const { data: sessionData } = await sb.auth.getSession();
+      if (!sessionData || !sessionData.session || isSyncPaused()) return;
 
-      if (remoteOrders.length === 0 && localOrders.length > 0) {
-        await pushLocalOrdersToSupabase(localOrders);
+      const { data: rows, error } = await sb
+        .from("orders")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (isSyncPaused()) return;
+      if (error) {
+        console.error("[WK-SYNC] Gagal menarik orders dari Supabase:", error.message);
         return;
       }
 
+      if (!Array.isArray(rows)) return;
+      const remoteOrders = rows.map(mapDbRowToLocalOrder);
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+
+      const parsed = JSON.parse(raw);
+      const localOrders = Array.isArray(parsed.orders) ? parsed.orders : [];
       const remoteJson = JSON.stringify(remoteOrders);
+
+      // Server public.orders adalah sumber kebenaran:
+      // tidak ada lagi auto-reseed ketika remoteOrders kosong; data yang dihapus di server ikut terhapus lokal.
       if (JSON.stringify(localOrders) !== remoteJson) {
         isApplyingRemote = true;
-        parsed.orders = remoteOrders;
-        lastSyncedHash = remoteJson;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-        isApplyingRemote = false;
+        try {
+          parsed.orders = remoteOrders;
+          lastSyncedHash = remoteJson;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+          if (typeof state === "object" && state) {
+            state.orders = JSON.parse(remoteJson);
+          }
+          if (
+            typeof _lastVerifiedStateJson !== "undefined" &&
+            typeof canonicalSerialize === "function" &&
+            typeof SCHEMA_VERSION !== "undefined"
+          ) {
+            _lastVerifiedStateJson = canonicalSerialize(Object.assign({}, parsed, { schemaVersion: SCHEMA_VERSION }));
+          }
+        } finally {
+          isApplyingRemote = false;
+        }
         console.log("[WK-SYNC] Data orders disinkronkan dari Supabase:", remoteOrders.length, "pesanan.");
-        window.dispatchEvent(new Event("storage"));
+        try { if (typeof updateBadges === "function") updateBadges(); } catch (_) {}
+        try { if (typeof renderOrders === "function") renderOrders(); } catch (_) {}
+        try { if (typeof renderDashboard === "function") renderDashboard(); } catch (_) {}
+        window.dispatchEvent(new CustomEvent("wk-orders-synced", { detail: { count: remoteOrders.length } }));
+      } else if (!lastSyncedHash) {
+        lastSyncedHash = remoteJson;
       }
     } catch (e) {
       isApplyingRemote = false;
       console.error("[WK-SYNC] Gagal memproses state lokal:", e);
+    } finally {
+      isPulling = false;
     }
   }
 
   async function pushLocalOrdersToSupabase(ordersList) {
+    if (isSyncPaused()) return;
     const sb = getSupa();
-    if (!sb || !Array.isArray(ordersList)) return;
+    if (!sb || !Array.isArray(ordersList) || ordersList.length === 0) return;
     const { data: sessionData } = await sb.auth.getSession();
     const userId = sessionData?.session?.user?.id || null;
-    if (!userId) return;
+    if (!userId || isSyncPaused()) return;
 
     const validOrders = ordersList.filter(o => o && o.id);
     if (validOrders.length === 0) return;
@@ -9839,12 +10345,14 @@ function getKiloanTierInfo(menuId, qtyKg) {
   const origSetItem = localStorage.setItem.bind(localStorage);
   localStorage.setItem = function(key, value) {
     origSetItem(key, value);
-    if (key === STORAGE_KEY && !isApplyingRemote) {
+    if (key === STORAGE_KEY && !isApplyingRemote && !isSyncPaused()) {
       clearTimeout(syncTimer);
       syncTimer = setTimeout(() => {
+        if (isSyncPaused()) return;
         try {
           const parsed = JSON.parse(value);
           if (parsed && Array.isArray(parsed.orders)) {
+            if (parsed.orders.length === 0) return;
             const currentHash = JSON.stringify(parsed.orders);
             if (currentHash !== lastSyncedHash) {
               pushLocalOrdersToSupabase(parsed.orders);
