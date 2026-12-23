@@ -9687,5 +9687,178 @@ function getKiloanTierInfo(menuId, qtyKg) {
   applyOperatorHiddenUI();
 })();
 </script>
+<script>
+/* ============================================================================
+   WOLU KITCHEN ONE - ORDERS CLOUD SYNC BRIDGE (TAHAP 5A - NON-DESTRUKTIF)
+   ============================================================================ */
+(function initWoluOrdersSyncBridge() {
+  const STORAGE_KEY = "wolu_kitchen_unified_v3";
+  let isApplyingRemote = false;
+  let syncTimer = null;
+  let lastSyncedHash = "";
+
+  function getSupa() {
+    return window.wkSupa || null;
+  }
+
+  function mapLocalOrderToDb(o, userId) {
+    const itemsArr = Array.isArray(o.items) ? o.items : [];
+    const total = Number(o.totalAmount ?? o.total ?? o.grandTotal ?? 0) || 0;
+    const paid = Number(o.paidAmount ?? o.dpAmount ?? 0) || 0;
+    const stageVal = o.completed ? "Selesai" : (o.stage || o.cookStage || o.cookingStage || "Belum Dimasak");
+    const payStatus = o.status || o.paymentStatus || (paid >= total && total > 0 ? "Lunas" : paid > 0 ? "DP" : "Belum Lunas");
+
+    return {
+      id: String(o.id),
+      invoice_no: o.invoiceNo || o.invoice_no || String(o.id),
+      customer_name: String(o.customer || o.customerName || "Pelanggan"),
+      customer_phone: o.phone || o.customerPhone || null,
+      delivery_date: o.poDate || o.deliveryDate || null,
+      delivery_time: o.deliveryTime || o.poTime || null,
+      delivery_method: o.method || o.deliveryMethod || null,
+      stage: String(stageVal),
+      payment_status: String(payStatus),
+      total_amount: total,
+      paid_amount: paid,
+      items: itemsArr,
+      notes: o.notes || o.address || null,
+      meta: o,
+      updated_by: userId || null,
+      updated_at: new Date().toISOString()
+    };
+  }
+
+  function mapDbRowToLocalOrder(row) {
+    if (row.meta && typeof row.meta === "object" && row.meta.id) {
+      return {
+        ...row.meta,
+        id: row.id,
+        customer: row.customer_name || row.meta.customer,
+        phone: row.customer_phone ?? row.meta.phone,
+        poDate: row.delivery_date || row.meta.poDate,
+        deliveryTime: row.delivery_time || row.meta.deliveryTime,
+        method: row.delivery_method || row.meta.method,
+        status: row.payment_status || row.meta.status,
+        paidAmount: Number(row.paid_amount ?? row.meta.paidAmount ?? 0),
+        totalAmount: Number(row.total_amount ?? row.meta.totalAmount ?? 0),
+        items: Array.isArray(row.items) ? row.items : (row.meta.items || [])
+      };
+    }
+    return {
+      id: row.id,
+      invoiceNo: row.invoice_no || row.id,
+      customer: row.customer_name || "Pelanggan",
+      phone: row.customer_phone || "",
+      poDate: row.delivery_date || "",
+      deliveryTime: row.delivery_time || "",
+      method: row.delivery_method || "Kurir Instan",
+      stage: row.stage || "Belum Dimasak",
+      status: row.payment_status || "Belum Lunas",
+      totalAmount: Number(row.total_amount || 0),
+      paidAmount: Number(row.paid_amount || 0),
+      items: Array.isArray(row.items) ? row.items : [],
+      notes: row.notes || "",
+      completed: row.stage === "Selesai"
+    };
+  }
+
+  async function pullOrdersFromSupabase() {
+    const sb = getSupa();
+    if (!sb) return;
+    const { data: sessionData } = await sb.auth.getSession();
+    if (!sessionData || !sessionData.session) return;
+
+    const { data: rows, error } = await sb
+      .from("orders")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error("[WK-SYNC] Gagal menarik orders dari Supabase:", error.message);
+      return;
+    }
+
+    if (!Array.isArray(rows)) return;
+    const remoteOrders = rows.map(mapDbRowToLocalOrder);
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+
+    try {
+      const parsed = JSON.parse(raw);
+      const localOrders = Array.isArray(parsed.orders) ? parsed.orders : [];
+
+      if (remoteOrders.length === 0 && localOrders.length > 0) {
+        await pushLocalOrdersToSupabase(localOrders);
+        return;
+      }
+
+      const remoteJson = JSON.stringify(remoteOrders);
+      if (JSON.stringify(localOrders) !== remoteJson) {
+        isApplyingRemote = true;
+        parsed.orders = remoteOrders;
+        lastSyncedHash = remoteJson;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+        isApplyingRemote = false;
+        console.log("[WK-SYNC] Data orders disinkronkan dari Supabase:", remoteOrders.length, "pesanan.");
+        window.dispatchEvent(new Event("storage"));
+      }
+    } catch (e) {
+      isApplyingRemote = false;
+      console.error("[WK-SYNC] Gagal memproses state lokal:", e);
+    }
+  }
+
+  async function pushLocalOrdersToSupabase(ordersList) {
+    const sb = getSupa();
+    if (!sb || !Array.isArray(ordersList)) return;
+    const { data: sessionData } = await sb.auth.getSession();
+    const userId = sessionData?.session?.user?.id || null;
+    if (!userId) return;
+
+    const validOrders = ordersList.filter(o => o && o.id);
+    if (validOrders.length === 0) return;
+
+    const rowsToUpsert = validOrders.map(o => ({
+      ...mapLocalOrderToDb(o, userId),
+      created_by: userId
+    }));
+
+    const { error } = await sb
+      .from("orders")
+      .upsert(rowsToUpsert, { onConflict: "id" });
+
+    if (error) {
+      console.error("[WK-SYNC] Gagal menyimpan orders ke Supabase:", error.message, error);
+      alert("Gagal sinkronisasi order ke cloud: " + error.message);
+    } else {
+      lastSyncedHash = JSON.stringify(validOrders);
+      console.log("[WK-SYNC] Berhasil kirim", rowsToUpsert.length, "order ke Supabase.");
+    }
+  }
+
+  const origSetItem = localStorage.setItem.bind(localStorage);
+  localStorage.setItem = function(key, value) {
+    origSetItem(key, value);
+    if (key === STORAGE_KEY && !isApplyingRemote) {
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => {
+        try {
+          const parsed = JSON.parse(value);
+          if (parsed && Array.isArray(parsed.orders)) {
+            const currentHash = JSON.stringify(parsed.orders);
+            if (currentHash !== lastSyncedHash) {
+              pushLocalOrdersToSupabase(parsed.orders);
+            }
+          }
+        } catch (_) {}
+      }, 600);
+    }
+  };
+
+  setTimeout(pullOrdersFromSupabase, 1500);
+  setInterval(pullOrdersFromSupabase, 15000);
+  console.log("[WK-SYNC] Jembatan sinkronisasi tabel orders aktif.");
+})();
+</script>
 </body>
 </html>
