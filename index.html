@@ -8239,7 +8239,14 @@ html[data-wolu-theme="dark"] .wka-notice.op { background: #1E293B; border-color:
                 if (cfFilterMode === 'stock') return !!c.inventoryPurchase;
                 if (cfFilterMode === 'rev') return !!(c.reversalOf || c.reversedBy);
                 return true;
-            }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+            }).sort((a, b) => {
+                const dc = (b.date || '').localeCompare(a.date || '');
+                if (dc !== 0) return dc;
+                const ta = Date.parse(a.createdAt || a.purchaseRecordedAt || 0) || 0;
+                const tb = Date.parse(b.createdAt || b.purchaseRecordedAt || 0) || 0;
+                if (tb !== ta) return tb - ta;
+                return String(b.id || '').localeCompare(String(a.id || ''));
+            });
 
             document.getElementById('cashflowList').innerHTML = sorted.length ? sorted.map(c => `
                 <div class="card wk-cf-item">
@@ -8324,7 +8331,7 @@ html[data-wolu-theme="dark"] .wka-notice.op { background: #1E293B; border-color:
                     state.cashflow[idx] = updated;
                     WoluDomain.appendAuditLog(state, 'CASHFLOW_EDITED', 'cashflow', editId, `Koreksi kas: ${prev.desc} → ${desc}`, prev, updated, generateUniqueId('cfedit'), 'SUCCESS');
                 } else {
-                    const cfEntry = Object.assign({ id: generateUniqueId('cf') }, fields);
+                    const cfEntry = Object.assign({ id: generateUniqueId('cf'), createdAt: new Date().toISOString() }, fields);
                     if (purchaseMode) {
                         const liveMaterial = getMaterial(material.id);
                         if (!liveMaterial || liveMaterial.archivedAt) throw new Error('Bahan katalog tidak lagi tersedia.');
