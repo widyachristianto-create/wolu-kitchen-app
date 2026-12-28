@@ -3294,7 +3294,14 @@ html[data-wolu-theme="dark"] .wka-notice.op { background: #1E293B; border-color:
                     <p class="muted" style="font-size:11px;">Harga beli aktual akan memperbarui biaya satuan katalog. Riwayat transaksi menyimpan harga dan jumlah saat pembelian.</p>
                 </div>
                 <div><label class="label">Toko / Keterangan *</label><input type="text" id="cfDescInput" placeholder="Misal: Pasar - beli daging &amp; bumbu"></div>
-                <div><label class="label">Nominal (Rp) *</label><input type="number" id="cfAmountInput" min="0" step="500" placeholder="Misal: 140000"></div>
+                <div>
+                    <label class="label">Nominal (Rp) * <span class="muted" style="font-weight:500;">(bisa hitung + - * /)</span></label>
+                    <div class="row-gap" style="gap:6px;flex-wrap:nowrap;">
+                        <input type="text" id="cfAmountInput" inputmode="decimal" autocomplete="off" placeholder="Misal: 140000 atau 35000*4+10000" oninput="updateCfAmountPreview()" onkeydown="if(event.key==='Enter'){event.preventDefault();applyCfAmountCalc();}" style="flex:1;min-width:0;">
+                        <button type="button" onclick="applyCfAmountCalc()" class="btn btn-soft btn-sm" title="Hitung hasil" style="min-width:42px;font-weight:800;">=</button>
+                    </div>
+                    <div id="cfAmountCalcPreview" class="muted" style="font-size:11.5px;margin-top:4px;font-variant-numeric:tabular-nums;"></div>
+                </div>
             </div>
             <div class="modal-foot">
                 <button type="button" onclick="closeModal('cashflowModal')" class="btn btn-soft">Batal</button>
@@ -8271,10 +8278,11 @@ html[data-wolu-theme="dark"] .wka-notice.op { background: #1E293B; border-color:
             toggleCfPosField();
             document.getElementById('cfDescInput').value = '';
             document.getElementById('cfAmountInput').value = '';
-            document.getElementById('cfPurchaseModeInput').value = 'expense';
+            document.getElementById('cfPurchaseModeInput').value = 'purchase';
             document.getElementById('cfPurchaseQtyInput').value = '';
             refreshCfMaterialOptions();
             toggleCfPurchaseFields();
+            updateCfAmountPreview();
             document.getElementById('cfPurchaseModeInput').disabled = false;
             document.getElementById('cfTypeInput').disabled = false;
             document.getElementById('cashflowModal').classList.remove('hidden');
@@ -8298,11 +8306,96 @@ html[data-wolu-theme="dark"] .wka-notice.op { background: #1E293B; border-color:
             document.getElementById('cfTypeInput').disabled = false;
             toggleCfPosField();
             toggleCfPurchaseFields();
+            updateCfAmountPreview();
             document.getElementById('cashflowModal').classList.remove('hidden');
+        }
+        function evalCfAmountExpr(raw) {
+            const cleaned = String(raw || '')
+                .replace(/\s+/g, '')
+                .replace(/[×xX]/g, '*')
+                .replace(/÷/g, '/')
+                .replace(/,/g, '.');
+            if (!cleaned) return NaN;
+            if (/^[0-9]+(\.[0-9]+)?$/.test(cleaned)) return Number(cleaned);
+            if (!/^[0-9+\-*/().]+$/.test(cleaned)) return NaN;
+            let pos = 0;
+            function parseExpr() {
+                let left = parseTerm();
+                while (pos < cleaned.length && (cleaned[pos] === '+' || cleaned[pos] === '-')) {
+                    const op = cleaned[pos++];
+                    const right = parseTerm();
+                    if (!Number.isFinite(right)) return NaN;
+                    left = op === '+' ? left + right : left - right;
+                }
+                return left;
+            }
+            function parseTerm() {
+                let left = parseFactor();
+                while (pos < cleaned.length && (cleaned[pos] === '*' || cleaned[pos] === '/')) {
+                    const op = cleaned[pos++];
+                    const right = parseFactor();
+                    if (!Number.isFinite(right)) return NaN;
+                    if (op === '/' && right === 0) return NaN;
+                    left = op === '*' ? left * right : left / right;
+                }
+                return left;
+            }
+            function parseFactor() {
+                if (pos >= cleaned.length) return NaN;
+                if (cleaned[pos] === '+') { pos++; return parseFactor(); }
+                if (cleaned[pos] === '-') { pos++; return -parseFactor(); }
+                if (cleaned[pos] === '(') {
+                    pos++;
+                    const val = parseExpr();
+                    if (cleaned[pos] !== ')') return NaN;
+                    pos++;
+                    return val;
+                }
+                const start = pos;
+                let hasDot = false;
+                while (pos < cleaned.length && (/[0-9]/.test(cleaned[pos]) || (!hasDot && cleaned[pos] === '.'))) {
+                    if (cleaned[pos] === '.') hasDot = true;
+                    pos++;
+                }
+                if (pos === start) return NaN;
+                const numStr = cleaned.slice(start, pos);
+                return numStr === '.' ? NaN : Number(numStr);
+            }
+            const res = parseExpr();
+            if (pos !== cleaned.length || !Number.isFinite(res)) return NaN;
+            return Math.round(res * 100) / 100;
+        }
+        function updateCfAmountPreview() {
+            const input = document.getElementById('cfAmountInput');
+            const prev = document.getElementById('cfAmountCalcPreview');
+            if (!input || !prev) return;
+            const raw = (input.value || '').trim();
+            if (!raw) { prev.textContent = ''; prev.style.color = ''; return; }
+            const hasOp = /[+\-*/×xX÷()]/.test(raw);
+            const val = evalCfAmountExpr(raw);
+            if (!Number.isFinite(val) || val <= 0) {
+                prev.textContent = hasOp ? 'Rumus belum lengkap / tidak valid' : '';
+                prev.style.color = hasOp ? '#B45309' : '';
+                return;
+            }
+            prev.textContent = hasOp ? `= ${rp(Math.round(val))}` : '';
+            prev.style.color = hasOp ? 'var(--emerald)' : '';
+        }
+        function applyCfAmountCalc() {
+            const input = document.getElementById('cfAmountInput');
+            if (!input) return;
+            const val = evalCfAmountExpr(input.value);
+            if (Number.isFinite(val) && val > 0) {
+                input.value = String(Math.round(val));
+                updateCfAmountPreview();
+            } else if ((input.value || '').trim()) {
+                showToast('Rumus nominal belum valid');
+            }
         }
         function saveCashflow() {
             const desc = (document.getElementById('cfDescInput').value || '').trim();
-            const amount = Number(document.getElementById('cfAmountInput').value) || 0;
+            const rawAmt = document.getElementById('cfAmountInput').value;
+            const amount = Math.round(evalCfAmountExpr(rawAmt)) || 0;
             if (!desc || amount <= 0 || !Number.isFinite(amount)) { showToast('Isi keterangan & nominal transaksi yang valid'); return; }
             if (!Array.isArray(state.cashflow)) state.cashflow = [];
             const cfType = document.getElementById('cfTypeInput').value;
